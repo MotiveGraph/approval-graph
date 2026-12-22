@@ -1,0 +1,36 @@
+{
+  "schema": "branch-queue/1",
+  "snapshot": "ded428827d1e62c6eaa35fbd6790a192b7c2b054df808615b077d715f1cdd2de",
+  "as_of": "2026-12-01T12:00:00Z",
+  "operator": "west-review",
+  "grant_revision": 4,
+  "admission": "READY_FOR_REVIEW",
+  "items": [
+    {
+      "reference": "deal-e9e4bb2e0402636c",
+      "reason": "BRANCH_MISMATCH",
+      "currency": "USD",
+      "exposure_minor": 4650001,
+      "state": "HOLD",
+      "expected": "branch-cf98fed40d6e1211",
+      "observed": "branch-8caaff817f53462a",
+      "evidence": [
+        "source/deal-e9e4bb2e0402636c",
+        "staged/deal-e9e4bb2e0402636c",
+        "map/1"
+      ],
+      "next": "Verify the approved branch key and contact before moving this deal.",
+      "owner": "west-review",
+      "due": "2026-12-01T15:00:00Z",
+      "view": "84d1408889d4524ff6ca7dec405fdb530d34c2a3eca3569b487a273424619513",
+      "actions": [
+        "correct",
+        "decline"
+      ],
+      "prior": null
+    }
+  ],
+  "authority": "none",
+  "state": "HOLD",
+  "external_actions": 0
+}

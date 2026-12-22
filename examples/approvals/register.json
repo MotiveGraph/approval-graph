@@ -1,0 +1,35 @@
+{
+  "schema": "approval-register/1",
+  "snapshot": "ded428827d1e62c6eaa35fbd6790a192b7c2b054df808615b077d715f1cdd2de",
+  "complete": true,
+  "approvals": [
+    {
+      "id": "territory",
+      "owner": "territory-ops",
+      "reference": "deal-e9e4bb2e0402636c",
+      "facts": {
+        "observed": "branch-8caaff817f53462a"
+      },
+      "requires": []
+    },
+    {
+      "id": "commission",
+      "owner": "payroll",
+      "reference": "deal-e9e4bb2e0402636c",
+      "facts": {},
+      "requires": [
+        "territory"
+      ]
+    },
+    {
+      "id": "credit",
+      "owner": "finance",
+      "reference": "deal-e9e4bb2e0402636c",
+      "facts": {
+        "currency": "USD",
+        "expected": "branch-cf98fed40d6e1211"
+      },
+      "requires": []
+    }
+  ]
+}

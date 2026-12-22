@@ -1,0 +1,43 @@
+{
+  "authority": "none",
+  "checks": [
+    "Queue and correction linkage",
+    "Declared register completeness and dependencies",
+    "Review waves after the changed fact"
+  ],
+  "commands": [
+    "python -I -B -S handoff.py --describe",
+    "python -I -B -S handoff.py --example",
+    "python -I -B -S handoff.py --init ../approval-impact-input",
+    "python -I -B -S handoff.py --folder ../approval-impact-input"
+  ],
+  "exits": {
+    "0": "REVIEW or successful setup",
+    "2": "INVALID",
+    "3": "HOLD",
+    "4": "UNVERIFIED"
+  },
+  "external_actions": 0,
+  "inputs": {
+    "queue.json": "examples/approvals/queue.json",
+    "readback.json": "examples/approvals/readback.json",
+    "register.json": "examples/approvals/register.json"
+  },
+  "not_checked": [
+    "Unregistered business rules",
+    "Correctness of the owner assertion",
+    "Any payroll change"
+  ],
+  "output": "docs/decision.schema.json",
+  "parameters": {},
+  "purpose": "Order rechecks by dependency after the steward records a correction.",
+  "recovery": "Reconcile the original queue with the actual receipt. Obtain a complete register with verified prerequisites.",
+  "reviewer": "Approval register owner",
+  "runtime": "Python 3.12",
+  "save": "Append --save PATH to --example or --folder. Requires a new private .json file outside this project.",
+  "schema": "revenue-workflow/1",
+  "scope": "local-only",
+  "telemetry": false,
+  "version": "0.3.0",
+  "workflow": "approval-impact"
+}

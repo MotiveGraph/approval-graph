@@ -1,0 +1,19 @@
+{
+  "authority": "none",
+  "checked": [],
+  "edition": "0.3.0",
+  "external_actions": 0,
+  "facts": {},
+  "mode": "supplied",
+  "next": "Reconcile the original queue with the actual receipt. Obtain a complete register with verified prerequisites.",
+  "owner": "Approval register owner",
+  "reason": "SCOPE_UNPROVEN",
+  "schema": "revenue-decision/1",
+  "state": "UNVERIFIED",
+  "unchecked": [
+    "Unregistered business rules",
+    "Correctness of the owner assertion",
+    "Any payroll change"
+  ],
+  "workflow": "approval-impact"
+}

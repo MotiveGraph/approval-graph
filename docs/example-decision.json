@@ -1,0 +1,32 @@
+{
+  "authority": "none",
+  "checked": [
+    "Queue and correction linkage",
+    "Declared register completeness and dependencies",
+    "Review waves after the changed fact"
+  ],
+  "edition": "0.3.0",
+  "external_actions": 0,
+  "facts": {
+    "direct": 1,
+    "must_wait": 1,
+    "ready_by_wave": [
+      1,
+      1
+    ],
+    "recheck": 2,
+    "unchanged": 1
+  },
+  "input_sha256": "709c9033627681543197b1874a88ed82151e2177e14e7f62d7e3123411355605",
+  "mode": "example",
+  "next": "Send the first wave to the register owners. Recheck dependencies before the next wave.",
+  "owner": "Approval register owner",
+  "schema": "revenue-decision/1",
+  "state": "HOLD",
+  "unchecked": [
+    "Unregistered business rules",
+    "Correctness of the owner assertion",
+    "Any payroll change"
+  ],
+  "workflow": "approval-impact"
+}

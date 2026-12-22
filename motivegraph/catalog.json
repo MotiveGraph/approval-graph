@@ -1,0 +1,1040 @@
+{
+  "version": "mg.catalog/1",
+  "groups": {
+    "market": [
+      "Organization",
+      "Site",
+      "Territory",
+      "Market",
+      "Segment",
+      "Product",
+      "Competitor",
+      "Channel",
+      "Partner",
+      "Initiative",
+      "Signal",
+      "Source",
+      "Event",
+      "Account",
+      "Campaign",
+      "Audience"
+    ],
+    "demand": [
+      "Opportunity",
+      "Goal",
+      "Constraint",
+      "Concern",
+      "Question",
+      "Criterion",
+      "Alternative",
+      "Reason",
+      "Requirement",
+      "Observation",
+      "Choice",
+      "Experiment",
+      "Hypothesis",
+      "Outcome"
+    ],
+    "committee": [
+      "Person",
+      "Role",
+      "Team",
+      "Committee",
+      "Mandate",
+      "Approval",
+      "Permission",
+      "Route",
+      "Purpose",
+      "Owner"
+    ],
+    "commercial": [
+      "Offer",
+      "Option",
+      "Term",
+      "Price",
+      "Currency",
+      "Invoice",
+      "Agreement",
+      "Asset",
+      "Claim",
+      "Proof",
+      "Menu",
+      "Proposal",
+      "Budget",
+      "Milestone",
+      "Review"
+    ],
+    "delivery": [
+      "Order",
+      "Service",
+      "Work",
+      "Device",
+      "Health",
+      "Window",
+      "Resource",
+      "Allocation",
+      "Commitment",
+      "Incident",
+      "Renewal",
+      "Usage",
+      "Ticket",
+      "Entitlement"
+    ],
+    "control": [
+      "Workspace",
+      "Policy",
+      "Agent",
+      "Session",
+      "Capability",
+      "Action",
+      "Receipt",
+      "Reservation",
+      "Provider",
+      "Assignment",
+      "Cohort",
+      "Metric",
+      "Model",
+      "Revision",
+      "Decision",
+      "View",
+      "Scenario",
+      "Cost",
+      "Answer",
+      "Template",
+      "Artifact",
+      "Trial"
+    ]
+  },
+  "relations": {
+    "contains": {
+      "from": "Workspace",
+      "to": "Account",
+      "authority": "registry"
+    },
+    "identifies": {
+      "from": "Account",
+      "to": "Organization",
+      "authority": "registry"
+    },
+    "managed_by": {
+      "from": "Account",
+      "to": "Owner",
+      "authority": "registry"
+    },
+    "operated_by": {
+      "from": "Site",
+      "to": "Organization",
+      "authority": "registry"
+    },
+    "inside": {
+      "from": "Site",
+      "to": "Territory",
+      "authority": "registry"
+    },
+    "belongs_to": {
+      "from": "Organization",
+      "to": "Segment",
+      "authority": "registry"
+    },
+    "competes_with": {
+      "from": "Organization",
+      "to": "Competitor",
+      "authority": "registry"
+    },
+    "part_of": {
+      "from": "Segment",
+      "to": "Market",
+      "authority": "registry"
+    },
+    "represents_org": {
+      "from": "Partner",
+      "to": "Organization",
+      "authority": "registry"
+    },
+    "uses_channel": {
+      "from": "Partner",
+      "to": "Channel",
+      "authority": "registry"
+    },
+    "serves": {
+      "from": "Product",
+      "to": "Segment",
+      "authority": "registry"
+    },
+    "sponsored_by": {
+      "from": "Initiative",
+      "to": "Organization",
+      "authority": "registry"
+    },
+    "aimed_at": {
+      "from": "Campaign",
+      "to": "Audience",
+      "authority": "registry"
+    },
+    "offers": {
+      "from": "Campaign",
+      "to": "Product",
+      "authority": "registry"
+    },
+    "includes": {
+      "from": "Audience",
+      "to": "Account",
+      "authority": "registry"
+    },
+    "carries": {
+      "from": "Channel",
+      "to": "Campaign",
+      "authority": "registry"
+    },
+    "for_account": {
+      "from": "Opportunity",
+      "to": "Account",
+      "authority": "registry"
+    },
+    "concerns_site": {
+      "from": "Opportunity",
+      "to": "Site",
+      "authority": "registry"
+    },
+    "driven_by": {
+      "from": "Opportunity",
+      "to": "Initiative",
+      "authority": "registry"
+    },
+    "promoted_by": {
+      "from": "Opportunity",
+      "to": "Campaign",
+      "authority": "registry"
+    },
+    "attributed_to": {
+      "from": "Opportunity",
+      "to": "Partner",
+      "authority": "registry"
+    },
+    "owned_by": {
+      "from": "Opportunity",
+      "to": "Owner",
+      "authority": "registry"
+    },
+    "evaluates": {
+      "from": "Opportunity",
+      "to": "Product",
+      "authority": "registry"
+    },
+    "via": {
+      "from": "Opportunity",
+      "to": "Channel",
+      "authority": "registry"
+    },
+    "routed_to": {
+      "from": "Opportunity",
+      "to": "Team",
+      "authority": "registry"
+    },
+    "represents": {
+      "from": "Person",
+      "to": "Organization",
+      "authority": "registry"
+    },
+    "occupies": {
+      "from": "Person",
+      "to": "Role",
+      "authority": "registry"
+    },
+    "serves_on": {
+      "from": "Person",
+      "to": "Committee",
+      "authority": "registry"
+    },
+    "holds": {
+      "from": "Person",
+      "to": "Mandate",
+      "authority": "registry"
+    },
+    "reachable_by": {
+      "from": "Person",
+      "to": "Route",
+      "authority": "registry"
+    },
+    "decides": {
+      "from": "Committee",
+      "to": "Opportunity",
+      "authority": "registry"
+    },
+    "reports_to": {
+      "from": "Team",
+      "to": "Organization",
+      "authority": "registry"
+    },
+    "assigned_to": {
+      "from": "Role",
+      "to": "Team",
+      "authority": "registry"
+    },
+    "covers": {
+      "from": "Mandate",
+      "to": "Criterion",
+      "authority": "registry"
+    },
+    "seeks": {
+      "from": "Organization",
+      "to": "Goal",
+      "authority": "buyer"
+    },
+    "constrained_by": {
+      "from": "Organization",
+      "to": "Constraint",
+      "authority": "buyer"
+    },
+    "cites": {
+      "from": "Organization",
+      "to": "Concern",
+      "authority": "buyer"
+    },
+    "compares": {
+      "from": "Organization",
+      "to": "Alternative",
+      "authority": "buyer"
+    },
+    "reports": {
+      "from": "Organization",
+      "to": "Outcome",
+      "authority": "buyer"
+    },
+    "requires": {
+      "from": "Opportunity",
+      "to": "Requirement",
+      "authority": "buyer"
+    },
+    "judged_by": {
+      "from": "Opportunity",
+      "to": "Criterion",
+      "authority": "buyer"
+    },
+    "requests": {
+      "from": "Person",
+      "to": "Question",
+      "authority": "buyer"
+    },
+    "prefers": {
+      "from": "Person",
+      "to": "Option",
+      "authority": "buyer"
+    },
+    "rejects": {
+      "from": "Person",
+      "to": "Option",
+      "authority": "buyer"
+    },
+    "accepts": {
+      "from": "Person",
+      "to": "Term",
+      "authority": "buyer"
+    },
+    "objects_to": {
+      "from": "Person",
+      "to": "Term",
+      "authority": "buyer"
+    },
+    "made_choice": {
+      "from": "Person",
+      "to": "Choice",
+      "authority": "buyer"
+    },
+    "sponsor_for": {
+      "from": "Person",
+      "to": "Initiative",
+      "authority": "buyer"
+    },
+    "verifies": {
+      "from": "Person",
+      "to": "Milestone",
+      "authority": "buyer"
+    },
+    "requests_evidence": {
+      "from": "Person",
+      "to": "Proof",
+      "authority": "buyer"
+    },
+    "prioritizes": {
+      "from": "Committee",
+      "to": "Goal",
+      "authority": "buyer"
+    },
+    "endorses": {
+      "from": "Committee",
+      "to": "Proposal",
+      "authority": "buyer"
+    },
+    "declined": {
+      "from": "Committee",
+      "to": "Proposal",
+      "authority": "buyer"
+    },
+    "requires_signoff": {
+      "from": "Committee",
+      "to": "Role",
+      "authority": "buyer"
+    },
+    "accepted_proof": {
+      "from": "Committee",
+      "to": "Proof",
+      "authority": "buyer"
+    },
+    "assessed_by": {
+      "from": "Goal",
+      "to": "Metric",
+      "authority": "buyer"
+    },
+    "needs": {
+      "from": "Criterion",
+      "to": "Claim",
+      "authority": "buyer"
+    },
+    "satisfied_by": {
+      "from": "Requirement",
+      "to": "Proof",
+      "authority": "buyer"
+    },
+    "resolved_by": {
+      "from": "Concern",
+      "to": "Claim",
+      "authority": "buyer"
+    },
+    "chosen": {
+      "from": "Choice",
+      "to": "Option",
+      "authority": "buyer"
+    },
+    "passed_on": {
+      "from": "Choice",
+      "to": "Option",
+      "authority": "buyer"
+    },
+    "justified_by": {
+      "from": "Choice",
+      "to": "Reason",
+      "authority": "buyer"
+    },
+    "observed": {
+      "from": "Opportunity",
+      "to": "Signal",
+      "authority": "research"
+    },
+    "generated": {
+      "from": "Campaign",
+      "to": "Event",
+      "authority": "research"
+    },
+    "from_source": {
+      "from": "Event",
+      "to": "Source",
+      "authority": "research"
+    },
+    "grounded_in": {
+      "from": "Signal",
+      "to": "Observation",
+      "authority": "research"
+    },
+    "references": {
+      "from": "Observation",
+      "to": "Artifact",
+      "authority": "research"
+    },
+    "derived_from": {
+      "from": "Observation",
+      "to": "Event",
+      "authority": "research"
+    },
+    "supports": {
+      "from": "Observation",
+      "to": "Hypothesis",
+      "authority": "research"
+    },
+    "challenges": {
+      "from": "Observation",
+      "to": "Hypothesis",
+      "authority": "research"
+    },
+    "about": {
+      "from": "Hypothesis",
+      "to": "Organization",
+      "authority": "research"
+    },
+    "predicts": {
+      "from": "Hypothesis",
+      "to": "Outcome",
+      "authority": "research"
+    },
+    "tested_by": {
+      "from": "Hypothesis",
+      "to": "Question",
+      "authority": "research"
+    },
+    "compares_option": {
+      "from": "Experiment",
+      "to": "Option",
+      "authority": "research"
+    },
+    "yields": {
+      "from": "Experiment",
+      "to": "Outcome",
+      "authority": "research"
+    },
+    "measured_by": {
+      "from": "Outcome",
+      "to": "Metric",
+      "authority": "research"
+    },
+    "observed_after": {
+      "from": "Outcome",
+      "to": "Action",
+      "authority": "research"
+    },
+    "benchmark": {
+      "from": "Alternative",
+      "to": "Product",
+      "authority": "research"
+    },
+    "addressed_to": {
+      "from": "Offer",
+      "to": "Account",
+      "authority": "seller"
+    },
+    "has_terms": {
+      "from": "Offer",
+      "to": "Term",
+      "authority": "seller"
+    },
+    "depends_on": {
+      "from": "Offer",
+      "to": "Resource",
+      "authority": "seller"
+    },
+    "makes": {
+      "from": "Offer",
+      "to": "Commitment",
+      "authority": "seller"
+    },
+    "checked_by": {
+      "from": "Offer",
+      "to": "Review",
+      "authority": "seller"
+    },
+    "includes_option": {
+      "from": "Menu",
+      "to": "Option",
+      "authority": "seller"
+    },
+    "presented_in": {
+      "from": "Menu",
+      "to": "Proposal",
+      "authority": "seller"
+    },
+    "bundles": {
+      "from": "Option",
+      "to": "Product",
+      "authority": "seller"
+    },
+    "includes_term": {
+      "from": "Option",
+      "to": "Term",
+      "authority": "seller"
+    },
+    "includes_price": {
+      "from": "Term",
+      "to": "Price",
+      "authority": "seller"
+    },
+    "backed_by": {
+      "from": "Term",
+      "to": "Claim",
+      "authority": "seller"
+    },
+    "denominated_in": {
+      "from": "Price",
+      "to": "Currency",
+      "authority": "seller"
+    },
+    "supported_by": {
+      "from": "Claim",
+      "to": "Proof",
+      "authority": "seller"
+    },
+    "expressed_as": {
+      "from": "Claim",
+      "to": "Template",
+      "authority": "seller"
+    },
+    "appears_in": {
+      "from": "Proof",
+      "to": "Artifact",
+      "authority": "seller"
+    },
+    "offers_menu": {
+      "from": "Proposal",
+      "to": "Menu",
+      "authority": "seller"
+    },
+    "responds_to": {
+      "from": "Proposal",
+      "to": "Opportunity",
+      "authority": "seller"
+    },
+    "proposed": {
+      "from": "Opportunity",
+      "to": "Offer",
+      "authority": "seller"
+    },
+    "expected_at": {
+      "from": "Opportunity",
+      "to": "Window",
+      "authority": "seller"
+    },
+    "lost_for": {
+      "from": "Opportunity",
+      "to": "Reason",
+      "authority": "seller"
+    },
+    "closed_as": {
+      "from": "Opportunity",
+      "to": "Outcome",
+      "authority": "seller"
+    },
+    "has_limit": {
+      "from": "Organization",
+      "to": "Constraint",
+      "authority": "seller"
+    },
+    "pursuing": {
+      "from": "Organization",
+      "to": "Goal",
+      "authority": "seller"
+    },
+    "accountable_for": {
+      "from": "Owner",
+      "to": "Commitment",
+      "authority": "seller"
+    },
+    "covers_proposal": {
+      "from": "Review",
+      "to": "Proposal",
+      "authority": "seller"
+    },
+    "assigned_owner": {
+      "from": "Review",
+      "to": "Owner",
+      "authority": "seller"
+    },
+    "accepts_offer": {
+      "from": "Order",
+      "to": "Offer",
+      "authority": "seller"
+    },
+    "funds": {
+      "from": "Organization",
+      "to": "Budget",
+      "authority": "finance"
+    },
+    "draws_from": {
+      "from": "Initiative",
+      "to": "Budget",
+      "authority": "finance"
+    },
+    "approved_by": {
+      "from": "Budget",
+      "to": "Approval",
+      "authority": "finance"
+    },
+    "restricted_to": {
+      "from": "Budget",
+      "to": "Window",
+      "authority": "finance"
+    },
+    "denominated": {
+      "from": "Budget",
+      "to": "Currency",
+      "authority": "finance"
+    },
+    "issued_under": {
+      "from": "Invoice",
+      "to": "Agreement",
+      "authority": "finance"
+    },
+    "settled_as": {
+      "from": "Invoice",
+      "to": "Outcome",
+      "authority": "finance"
+    },
+    "approved_in": {
+      "from": "Price",
+      "to": "Approval",
+      "authority": "finance"
+    },
+    "applies_to": {
+      "from": "Agreement",
+      "to": "Account",
+      "authority": "finance"
+    },
+    "grants": {
+      "from": "Agreement",
+      "to": "Entitlement",
+      "authority": "finance"
+    },
+    "expires": {
+      "from": "Agreement",
+      "to": "Window",
+      "authority": "finance"
+    },
+    "extends": {
+      "from": "Renewal",
+      "to": "Agreement",
+      "authority": "finance"
+    },
+    "reviewed_in": {
+      "from": "Renewal",
+      "to": "Window",
+      "authority": "finance"
+    },
+    "recorded_for": {
+      "from": "Cost",
+      "to": "Work",
+      "authority": "finance"
+    },
+    "in_currency": {
+      "from": "Cost",
+      "to": "Currency",
+      "authority": "finance"
+    },
+    "requires_service": {
+      "from": "Site",
+      "to": "Service",
+      "authority": "operations"
+    },
+    "serves_site": {
+      "from": "Resource",
+      "to": "Site",
+      "authority": "operations"
+    },
+    "available_in": {
+      "from": "Resource",
+      "to": "Window",
+      "authority": "operations"
+    },
+    "fulfilled_by": {
+      "from": "Service",
+      "to": "Work",
+      "authority": "operations"
+    },
+    "creates": {
+      "from": "Order",
+      "to": "Work",
+      "authority": "operations"
+    },
+    "reserves": {
+      "from": "Commitment",
+      "to": "Resource",
+      "authority": "operations"
+    },
+    "due": {
+      "from": "Commitment",
+      "to": "Window",
+      "authority": "operations"
+    },
+    "owed_to": {
+      "from": "Commitment",
+      "to": "Account",
+      "authority": "operations"
+    },
+    "fulfilled_in": {
+      "from": "Commitment",
+      "to": "Outcome",
+      "authority": "operations"
+    },
+    "scheduled": {
+      "from": "Work",
+      "to": "Window",
+      "authority": "operations"
+    },
+    "requires_resource": {
+      "from": "Work",
+      "to": "Resource",
+      "authority": "operations"
+    },
+    "blocked_by": {
+      "from": "Work",
+      "to": "Incident",
+      "authority": "operations"
+    },
+    "qualified_by": {
+      "from": "Work",
+      "to": "Proof",
+      "authority": "operations"
+    },
+    "consumes": {
+      "from": "Allocation",
+      "to": "Resource",
+      "authority": "operations"
+    },
+    "protects": {
+      "from": "Allocation",
+      "to": "Commitment",
+      "authority": "operations"
+    },
+    "applies": {
+      "from": "Allocation",
+      "to": "Window",
+      "authority": "operations"
+    },
+    "deployed_at": {
+      "from": "Device",
+      "to": "Site",
+      "authority": "operations"
+    },
+    "last_health": {
+      "from": "Device",
+      "to": "Health",
+      "authority": "operations"
+    },
+    "emitted": {
+      "from": "Device",
+      "to": "Signal",
+      "authority": "operations"
+    },
+    "used_at": {
+      "from": "Asset",
+      "to": "Site",
+      "authority": "operations"
+    },
+    "recorded_under": {
+      "from": "Usage",
+      "to": "Entitlement",
+      "authority": "operations"
+    },
+    "instrumented_by": {
+      "from": "Usage",
+      "to": "Device",
+      "authority": "operations"
+    },
+    "measured_during": {
+      "from": "Usage",
+      "to": "Window",
+      "authority": "operations"
+    },
+    "affected": {
+      "from": "Incident",
+      "to": "Site",
+      "authority": "operations"
+    },
+    "raised_by": {
+      "from": "Ticket",
+      "to": "Account",
+      "authority": "operations"
+    },
+    "concerns": {
+      "from": "Ticket",
+      "to": "Incident",
+      "authority": "operations"
+    },
+    "covers_service": {
+      "from": "Entitlement",
+      "to": "Service",
+      "authority": "operations"
+    },
+    "evidence": {
+      "from": "Renewal",
+      "to": "Usage",
+      "authority": "operations"
+    },
+    "granted_to": {
+      "from": "Permission",
+      "to": "Person",
+      "authority": "governance"
+    },
+    "limited_to": {
+      "from": "Permission",
+      "to": "Purpose",
+      "authority": "governance"
+    },
+    "permits_route": {
+      "from": "Permission",
+      "to": "Route",
+      "authority": "governance"
+    },
+    "signed_by": {
+      "from": "Approval",
+      "to": "Person",
+      "authority": "governance"
+    },
+    "subject_to": {
+      "from": "Approval",
+      "to": "Policy",
+      "authority": "governance"
+    },
+    "approves": {
+      "from": "Approval",
+      "to": "Claim",
+      "authority": "governance"
+    },
+    "scoped_to": {
+      "from": "Agent",
+      "to": "Workspace",
+      "authority": "governance"
+    },
+    "uses_session": {
+      "from": "Agent",
+      "to": "Session",
+      "authority": "governance"
+    },
+    "granted": {
+      "from": "Session",
+      "to": "Capability",
+      "authority": "governance"
+    },
+    "proposes": {
+      "from": "Session",
+      "to": "Action",
+      "authority": "governance"
+    },
+    "restricted_by": {
+      "from": "Capability",
+      "to": "Policy",
+      "authority": "governance"
+    },
+    "expires_at": {
+      "from": "Capability",
+      "to": "Window",
+      "authority": "governance"
+    },
+    "under": {
+      "from": "Action",
+      "to": "Review",
+      "authority": "governance"
+    },
+    "requires_permission": {
+      "from": "Action",
+      "to": "Permission",
+      "authority": "governance"
+    },
+    "invokes": {
+      "from": "Action",
+      "to": "Provider",
+      "authority": "governance"
+    },
+    "uses_reservation": {
+      "from": "Action",
+      "to": "Reservation",
+      "authority": "governance"
+    },
+    "observed_as": {
+      "from": "Action",
+      "to": "Receipt",
+      "authority": "governance"
+    },
+    "implements": {
+      "from": "Action",
+      "to": "Decision",
+      "authority": "governance"
+    },
+    "verifies_revision": {
+      "from": "Receipt",
+      "to": "Revision",
+      "authority": "governance"
+    },
+    "holds_units_of": {
+      "from": "Reservation",
+      "to": "Resource",
+      "authority": "governance"
+    },
+    "charges": {
+      "from": "Reservation",
+      "to": "Cost",
+      "authority": "governance"
+    },
+    "supersedes": {
+      "from": "Revision",
+      "to": "Revision",
+      "authority": "governance"
+    },
+    "identifies_model": {
+      "from": "Revision",
+      "to": "Model",
+      "authority": "governance"
+    },
+    "applies_for": {
+      "from": "Policy",
+      "to": "Purpose",
+      "authority": "governance"
+    },
+    "grants_view": {
+      "from": "Policy",
+      "to": "View",
+      "authority": "governance"
+    },
+    "used_view": {
+      "from": "Decision",
+      "to": "View",
+      "authority": "governance"
+    },
+    "under_scenario": {
+      "from": "Decision",
+      "to": "Scenario",
+      "authority": "governance"
+    },
+    "chose": {
+      "from": "Decision",
+      "to": "Allocation",
+      "authority": "governance"
+    },
+    "based_on": {
+      "from": "Decision",
+      "to": "Revision",
+      "authority": "governance"
+    },
+    "protected_by": {
+      "from": "Decision",
+      "to": "Policy",
+      "authority": "governance"
+    },
+    "returned": {
+      "from": "View",
+      "to": "Answer",
+      "authority": "governance"
+    },
+    "reported_at": {
+      "from": "Answer",
+      "to": "Event",
+      "authority": "governance"
+    },
+    "samples": {
+      "from": "Trial",
+      "to": "Cohort",
+      "authority": "governance"
+    },
+    "tests": {
+      "from": "Trial",
+      "to": "Policy",
+      "authority": "governance"
+    },
+    "primary_metric": {
+      "from": "Trial",
+      "to": "Metric",
+      "authority": "governance"
+    },
+    "included_in": {
+      "from": "Assignment",
+      "to": "Cohort",
+      "authority": "governance"
+    },
+    "exposed_to": {
+      "from": "Assignment",
+      "to": "Policy",
+      "authority": "governance"
+    },
+    "measured_as": {
+      "from": "Assignment",
+      "to": "Outcome",
+      "authority": "governance"
+    }
+  }
+}

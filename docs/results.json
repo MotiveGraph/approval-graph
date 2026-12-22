@@ -1,0 +1,56 @@
+[
+  {
+    "arguments": [
+      "examples/approvals/queue.json",
+      "examples/approvals/readback.json",
+      "examples/approvals/register.json"
+    ],
+    "case": "Trace approvals",
+    "exit": 3,
+    "result": {
+      "after": "branch-cf98fed40d6e1211",
+      "authority": "none",
+      "before": "branch-8caaff817f53462a",
+      "event": "decision-22",
+      "external_actions": 0,
+      "recheck": [
+        {
+          "direct": false,
+          "id": "commission",
+          "owner": "payroll",
+          "recheck": true,
+          "via": [
+            "territory"
+          ]
+        },
+        {
+          "direct": true,
+          "id": "territory",
+          "owner": "territory-ops",
+          "recheck": true,
+          "via": []
+        }
+      ],
+      "reference": "deal-e9e4bb2e0402636c",
+      "schema": "approval-impact/1",
+      "snapshot": "ded428827d1e62c6eaa35fbd6790a192b7c2b054df808615b077d715f1cdd2de",
+      "state": "HOLD",
+      "unchanged_on_declared_facts": [
+        "credit"
+      ]
+    }
+  },
+  {
+    "arguments": [
+      "examples/approvals/queue.json",
+      "examples/approvals/readback.json",
+      "examples/approvals/incomplete.json"
+    ],
+    "case": "Register incomplete",
+    "exit": 2,
+    "result": {
+      "reason": "REGISTER",
+      "state": "INVALID"
+    }
+  }
+]

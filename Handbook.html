@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline' 'self' file:; font-src data:; script-src 'unsafe-inline'; img-src 'self' file: data:; form-action 'none'; base-uri 'none'">
+<title>Approval Impact · Handbook</title>
+<style>
+:root{color-scheme:light dark;--paper:white;--ink:#16303a;--sub:#48616b;--soft:#f1f6f7;--rule:#d4e1e3;--link:#075b76;--accent:#006750;--focus:#ae431e}
+@media(prefers-color-scheme:dark){:root{--paper:#101820;--ink:#ebf3f5;--sub:#b5c7cd;--soft:#1b2933;--rule:#344b58;--link:#89d7ff;--accent:#9de5c8;--focus:#ffab87}}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.61 -apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif;font-variant-numeric:tabular-nums}
+header{border-bottom:1px solid var(--rule)}.head,.layout{max-width:1260px;margin:auto;padding-inline:clamp(16px,4vw,50px)}
+.head{min-height:68px;display:flex;gap:14px;align-items:center;justify-content:space-between;padding-block:13px;flex-wrap:wrap}
+.head a{font-weight:650;font-size:18px;text-decoration:none}.head a:first-child{color:var(--ink)}.head a:last-child{font-size:15px}
+.layout{display:grid;grid-template-columns:242px minmax(0,1fr);gap:clamp(24px,4vw,60px);align-items:start;padding-top:30px}
+aside{position:sticky;top:18px;max-height:calc(100dvh - 36px);overflow:auto;scrollbar-width:thin;padding:0 10px 8px 4px}
+nav{display:grid;gap:3px;margin:15px 0}
+nav a{font-size:15px;line-height:1.3;color:var(--sub);text-decoration:none;padding:9px 10px;border-radius:4px}
+nav a:hover,nav a[aria-current]{background:var(--soft);color:var(--accent)}nav a[aria-current]{font-weight:700;box-shadow:inset 3px 0 var(--accent)}
+input{font:inherit;font-size:16px;background:var(--paper);color:var(--ink);border:1px solid var(--rule);border-radius:5px;min-width:0;width:100%;padding:10px 12px}
+label{font-weight:600;font-size:15px;display:block;margin:3px 0 8px}.nothing{color:var(--sub);font-size:15px}
+main{min-width:0;max-width:866px}article{padding-bottom:45px;overflow-wrap:anywhere;outline:none}article:focus-visible{outline:0}
+a{color:var(--link);text-underline-offset:3px}p{margin:1em 0}picture{display:block}picture img{display:block;width:100%;height:auto;border-radius:5px}
+h1:has(picture){margin:0}h1:has(picture)+p a{font-size:15px;display:inline-block;margin:2px 0}
+h1,h2,h3,h4{letter-spacing:-.023em;text-wrap:balance;line-height:1.2;margin:1.6em 0 .55em}
+h1{margin-top:0;font-size:clamp(29px,4vw,42px)}h2{border-bottom:1px solid var(--rule);padding-bottom:11px;font-size:clamp(22px,2.25vw,29px)}h3{font-size:21px}
+pre,code{font-family:Consolas,monospace;font-size:.9em}code{background:var(--soft);word-break:normal;white-space:normal;padding:2px 4px;border-radius:4px;overflow-wrap:anywhere}
+pre{white-space:pre-wrap;word-break:break-word;background:#102a37;color:#e6f7f2;padding:18px 21px;line-height:1.47;border-radius:6px}
+pre code{white-space:pre-wrap;background:none;padding:0;font-size:1em}blockquote{margin:24px 0;padding:9px 17px;color:var(--sub);border-left:3px solid var(--accent)}
+.table{max-width:100%;overflow:auto;margin:16px 0}table{border-collapse:collapse;font-size:16px;width:100%;text-align:left;line-height:1.46}
+th,td{border:1px solid var(--rule);vertical-align:top;padding:10px 12px;min-width:108px}th{background:var(--soft)}td:first-child{font-weight:550}
+li{margin:8px 0}ul,ol{padding-left:1.35em}
+.raw{border-top:1px solid var(--rule);padding:16px 0;color:var(--sub);font-size:15px}
+button{border:1px solid var(--rule);color:var(--link);background:var(--paper);border-radius:5px;font:inherit;min-height:44px;padding:5px 12px;cursor:pointer}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+[hidden],.mobile{display:none!important}
+@media(max-width:920px){.layout{grid-template-columns:1fr;padding-top:16px;gap:12px;margin:auto;max-width:820px}.mobile{display:block!important}aside{position:static;max-height:none;padding:0;overflow:visible}.enhanced aside:not(.open) .contents{display:none}body{font-size:16px}pre{padding:14px}nav a{min-height:42px}.head a:first-child{font-size:17px}.head{gap:6px 14px}.head a:last-child{font-size:14px}}
+@media print{aside,header,.raw{display:none}.layout{display:block}article{break-after:page}pre{color:black;background:white}}
+</style><link rel="stylesheet" href="docs/design/fonts.css"><link rel="stylesheet" href="docs/design/theme.css"></head>
+<body class="manual"><header><div class="head"><a href="#doc-readme">Approval Impact</a><a href="Review.html">Explore the case</a></div></header>
+<div class="layout"><aside><button class="mobile" aria-expanded="false" aria-controls="contents">Find a guide</button><div id="contents" class="contents">
+<label for="find">Search this handbook</label><input id="find" type="search" autocomplete="off" placeholder="Topic or field name">
+<nav aria-label="Handbook"><a href="#doc-readme">Overview</a>
+<a href="#doc-docs--operator-guide">Operator guide</a>
+<a href="#doc-docs--bring-your-data">Bring your own data</a>
+<a href="#doc-docs--decision-note">Which approvals depend on the corrected office?</a>
+<a href="#doc-docs--design--readme">Type and illustrations</a>
+<a href="#doc-docs--replay">Replay the decision</a>
+<a href="#doc-docs--shared-materials">Files also available in Revenue Skills</a>
+<a href="#doc-contributing">Report a discrepancy</a>
+<a href="#doc-security">Safe use</a></nav><p role="status" class="nothing" hidden>No matching guides. Try another term.</p></div></aside>
+<main><article id="doc-readme" tabindex="-1" aria-label="Overview"><h1><picture>  <source media="(max-width: 600px)" srcset="docs/cover-small.svg">  <img src="docs/cover.svg" width="1200" alt="Approval Impact · A branch change reopens territory and commission. Credit keeps its original evidence. Fictional example."></picture></h1>
+<p><a href="#doc-readme___run-the-example"><strong>Run the example</strong></a>   ·   <a href="#doc-docs--decision-note">Compare two decisions</a>   ·   <a href="#doc-docs--bring-your-data">Use your data</a>   ·   <a href="#doc-docs--operator-guide">Operator guide</a>   ·   <a href="examples/approvals/register.json">Input</a>   ·   <a href="docs/results.json">Saved results</a>   ·   <a href="motivegraph/approval_impact.py">Source</a></p>
+<p><strong>A branch change reopens territory and commission. Credit keeps its original evidence.</strong></p>
+<p>An operator corrects the branch on one deal. Territory used the old branch. Payroll depends on that approval. Finance used the expected site and currency, both unchanged. Reopening all three reviews would hide the reason each owner was involved.</p>
+<h2 id="doc-readme___run-the-example">Run the example</h2>
+<p>Open a terminal at the root of the extracted folder. Use Python 3.12. The fictional example runs locally without installing packages or connecting an account.</p>
+<pre><code>python -I -B -S try_case.py
+python -I -B -S try_case.py --json</code></pre>
+<p>The first command checks each saved outcome. The second prints the evidence behind it. Exit 0 from the rehearsal means the outputs match, including any holds. Open <a href="Review.html">Review.html</a> locally to make your own call and compare the outcomes.</p>
+<h2 id="doc-readme___which-owners-need-to-revisit-their-decisions">Which owners need to revisit their decisions?</h2>
+<picture>  <source media="(max-width: 600px)" srcset="docs/decision-small.svg">  <img src="docs/decision.svg" width="1080" alt="A branch change reopens territory and commission. Credit keeps its original evidence. Fictional case."></picture>
+<div class="table" tabindex="0"><table><thead><tr><th>Scenario</th><th>Result</th><th>Interpretation</th></tr></thead><tbody><tr><td>Complete register</td><td><strong>2 of 3</strong></td><td>The territory decision used the old branch directly. Commission depended on territory. Credit has no changed declared fact.</td></tr><tr><td>Missing coverage</td><td><strong>Unknown</strong></td><td>The incomplete register cannot establish what is unaffected. Exit 2 distinguishes invalid input from a valid hold.</td></tr></tbody></table></div>
+<p>Read the <a href="examples/approvals/queue.json">queue before correction</a> beside the <a href="examples/approvals/readback.json">recorded result</a>. Trace the same event, snapshot and deal through the register.</p>
+<h2 id="doc-readme___how-the-decision-works">How the decision works</h2>
+<p>Validate the before and after evidence against the same handoff. Find direct dependencies on the changed fact, then follow declared prerequisites. Require a complete, acyclic register with an owner for every relation. An incomplete register must produce no recommendation.</p>
+<h2 id="doc-readme___change-the-inputs">Change the inputs</h2>
+<p>Copy the necessary inputs to a private folder outside the repository. Preserve a baseline and use a separate, authorized source for the facts that govern the decision. Start with the bundled example below.</p>
+<pre><code>python -I -B -S review.py examples/approvals/queue.json examples/approvals/readback.json examples/approvals/register.json</code></pre>
+<p>Replace the register with <a href="examples/approvals/incomplete.json">the incomplete version</a>. Expect INVALID with reason REGISTER. Treat missing coverage as unknown. A missing dependency cannot justify keeping an approval.</p>
+<p><a href="#doc-docs--operator-guide">Follow the input rules</a> · <a href="#doc-docs--replay">See the exact commands and exit codes</a></p>
+<h2 id="doc-readme___who-decides-next">Who decides next</h2>
+<p>Send the territory evidence to sales operations first. Once that review is resolved, ask payroll to reconsider commission. Keep finance’s recorded rationale available. A missing credit dependency must be remedied by its owner.</p>
+<p>The calculation can follow only declared relationships. Completeness is an assertion from the register owner. No result can certify the absence of undocumented policy, change pay or amend a CRM record.</p>
+<h2 id="doc-readme___review-a-folder">Review a folder</h2>
+<p>One changed site reopens two decisions. Credit retains its evidence. This is the fictional input for the folder command.</p>
+<pre><code>python -I -B -S handoff.py --example</code></pre>
+<p>Expect <code>HOLD</code> and exit 3. Send the first wave to the register owners. Recheck dependencies before the next wave.</p>
+<p><a href="#doc-docs--bring-your-data">Set up your own folder</a> · <a href="docs/example-decision.json">Expected summary</a> · <a href="docs/changed-decision.json">Change one condition</a> · <a href="workflow.json">Command reference</a></p>
+<h2 id="doc-readme___in-the-next-review">In the next review</h2>
+<p>Track decisions reopened per correction and how long dependent decisions wait. Inspect unchanged decisions for missing prerequisites before counting avoided work.</p>
+<p><a href="#doc-docs--decision-note">Compare both results and prepare the owner’s decision note</a></p>
+<h2 id="doc-readme___scope-and-feedback">Scope and feedback</h2>
+<p>Version 0.3.0. See the <a href="LICENSE">rights notice</a>. This edition adds no project-wide open-source license. After extraction, open <a href="Handbook.html">Handbook.html</a> to search the guides offline. On GitHub the HTML links display source code. <a href="#doc-security">Safe use</a> · <a href="#doc-contributing">Report a discrepancy</a></p>
+<p><a href="#doc-docs--shared-materials">Files also available in Revenue Skills</a> · <a href="#doc-docs--design--readme">Type and illustration notices</a></p><p class="raw"><a href="README.md">Markdown source</a> · <a href="#doc-readme">Back to overview</a></p></article>
+<article id="doc-docs--operator-guide" tabindex="-1" aria-label="Operator guide"><h1 id="doc-docs--operator-guide___who-has-to-reopen-an-approval">Who has to reopen an approval?</h1>
+<p>The disputed branch changes from <code>branch-8caaff817f53462a</code> to <code>branch-cf98fed40d6e1211</code>. Follow one reference through three independent files before changing a downstream system.</p>
+<pre><code>python -I -B -S review.py examples/approvals/queue.json examples/approvals/readback.json examples/approvals/register.json --memo</code></pre>
+<div class="table" tabindex="0"><table><thead><tr><th>Review</th><th>Prior reliance</th><th>Result</th></tr></thead><tbody><tr><td>Territory</td><td>Observed branch</td><td>Territory operations checks the new assignment</td></tr><tr><td>Commission</td><td>Territory decision</td><td>Payroll waits for the territory review</td></tr><tr><td>Credit</td><td>Expected branch and currency</td><td>Both declared facts still match</td></tr></tbody></table></div>
+<p>The result is <code>HOLD</code> with exit 3. A change in the <strong>observed</strong> site has no effect on the expected site in this example. Credit would have to reopen if its policy also used the observed site. A missing dependency can give misleading reassurance.</p>
+<h2 id="doc-docs--operator-guide___assemble-a-new-review">Assemble a new review</h2>
+<ol><li>Obtain the <a href="examples/approvals/queue.json">redacted queue</a> from CRM Reconcile before the correction. Retain its snapshot and the original observed and expected branch references.</li><li>Use the <a href="examples/approvals/readback.json">readback</a> from the same steward decision. Match the event, reference, snapshot and before/after effect. A request to correct a branch is insufficient evidence that the change occurred.</li><li>Have the approval owners supply the <a href="examples/approvals/register.json">register</a>. Give each review a stable ID, owner, affected reference, the original facts it relied on and any prerequisite IDs. Set <code>complete</code> only after confirming coverage with the owners. A blank list of prerequisites is a real assertion.</li><li>Replace all three arguments. Omit <code>--memo</code> for structured output. Stop on a stale snapshot, unverified relationship, missing predecessor or cycle. Repair the register from original records and replay the same decision. Never infer missing links from a matching name.</li></ol>
+<p>Keep the approved mapping and private source separately. Downstream readers need only opaque references. Recheck access at every handoff.</p>
+<p>The result explains which owners have work. It cannot certify undeclared policies, change an assignment, recalculate compensation or post a payment. Retain the credit rationale alongside the two reopened reviews.</p><p class="raw"><a href="docs/operator-guide.md">Markdown source</a> · <a href="#doc-readme">Back to overview</a></p></article>
+<article id="doc-docs--bring-your-data" tabindex="-1" aria-label="Bring your own data"><h1 id="doc-docs--bring-your-data___bring-your-own-data">Bring your own data</h1>
+<p><a href="#doc-readme">Overview</a> · <a href="#doc-docs--operator-guide">Operator guide</a> · <a href="workflow.json">Workflow contract</a> · <a href="docs/decision.schema.json">Decision schema</a></p>
+<p><strong>Approval register owner</strong> · Order rechecks by dependency after the steward records a correction.</p>
+<h2 id="doc-docs--bring-your-data___reproduce-the-supplied-decision">Reproduce the supplied decision</h2>
+<p>Use Python 3.12 from the root of a complete copy. The commands use the standard library. No service or package installation is required.</p>
+<pre><code>python -I -B -S handoff.py --describe
+python -I -B -S handoff.py --example</code></pre>
+<p><strong>HOLD</strong> · One changed site reopens two decisions. Credit retains its evidence.</p>
+<p>Territory can begin first. Commission must wait until that review is complete. A wave reports the number of eligible reviews after the previous wave resolves. It cannot certify that anyone has acted.</p>
+<p><a href="docs/example-decision.json">Inspect the fictional decision</a>. Send the first wave to the register owners. Recheck dependencies before the next wave.</p>
+<h2 id="doc-docs--bring-your-data___set-up-a-separate-folder">Set up a separate folder</h2>
+<p>Run both lines once unchanged to practice. The first creates a new sibling folder containing fictional inputs. The second reads that folder and returns the same decision in supplied mode. A copied example is still fictional.</p>
+<pre><code>python -I -B -S handoff.py --init ../approval-impact-input
+python -I -B -S handoff.py --folder ../approval-impact-input</code></pre>
+<p>Work in an approved private location. Keep originals read-only. Collect one complete, authorized cut and replace the examples together. Use opaque IDs wherever the contract permits. Keep credentials and unrelated records out.</p>
+<h2 id="doc-docs--bring-your-data___input-map">Input map</h2>
+<div class="table" tabindex="0"><table><thead><tr><th>File relative to the new folder</th><th>Example in this project</th></tr></thead><tbody><tr><td><code>queue.json</code></td><td><a href="examples/approvals/queue.json">examples/approvals/queue.json</a></td></tr><tr><td><code>readback.json</code></td><td><a href="examples/approvals/readback.json">examples/approvals/readback.json</a></td></tr><tr><td><code>register.json</code></td><td><a href="examples/approvals/register.json">examples/approvals/register.json</a></td></tr></tbody></table></div>
+<p>Use the register for the same snapshot. Counts by wave assume that all previous affected prerequisites have been resolved. An affected approval can begin only after its affected prerequisites. Recorded effects are inputs to this trace.</p>
+<p><strong>Change one thing in a practice copy.</strong> Replace register.json in the practice copy with examples/approvals/incomplete.json. A partial register cannot prove that the remaining decisions are unaffected.</p>
+<p><a href="docs/changed-decision.json">See the changed decision</a> · Expected state <code>UNVERIFIED</code>.</p>
+<h2 id="doc-docs--bring-your-data___what-to-take-to-the-meeting">What to take to the meeting</h2>
+<p>Name the first reviewer and agree on evidence needed before the next dependency can reopen.</p>
+<div class="table" tabindex="0"><table><thead><tr><th>What the command checks</th><th>What the owner still needs to establish</th></tr></thead><tbody><tr><td>Queue and correction linkage</td><td>Unregistered business rules</td></tr><tr><td>Declared register completeness and dependencies</td><td>Correctness of the owner assertion</td></tr><tr><td>Review waves after the changed fact</td><td>Any payroll change</td></tr></tbody></table></div>
+<p>Read the two columns independently. They list the scope of the review and the questions outside it.</p>
+<h2 id="doc-docs--bring-your-data___save-the-decision-privately">Save the decision privately</h2>
+<p>Append <code>--save</code> and a new path outside the project to an example or folder run. For a separate receipt from the practice folder, run the line below.</p>
+<pre><code>python -I -B -S handoff.py --folder ../approval-impact-input --save ../approval-impact-decision.json</code></pre>
+<p>The result contains a state, an owner, the scope of the check and the next action. Completed checks also include facts and a fingerprint of the input bytes, controls, workflow and edition. A match supports repeatability. It cannot authenticate the person or system that supplied the files.</p>
+<div class="table" tabindex="0"><table><thead><tr><th>Exit</th><th>Meaning</th><th>Owner action</th></tr></thead><tbody><tr><td>0</td><td>REVIEW or successful setup</td><td>Read the evidence before approving any change.</td></tr><tr><td>3</td><td>HOLD</td><td>Keep the restriction in force. Follow the next action.</td></tr><tr><td>4</td><td>UNVERIFIED</td><td>Reacquire missing, changed or out-of-scope evidence.</td></tr><tr><td>2</td><td>INVALID or command error</td><td>Check the parameters, formats and output path. Ignore any incomplete output.</td></tr></tbody></table></div>
+<p>Reconcile the original queue with the actual receipt. Obtain a complete register with verified prerequisites.</p>
+<p>A completed replay and a decision answer different questions. The replay can pass while the decision is HOLD. Missing evidence can also cause a parser to reject a file. Treat every nonzero status as a stop.</p>
+<h2 id="doc-docs--bring-your-data___local-operating-limits">Local operating limits</h2>
+<ul><li>Only the named files are read from the input folder. Extra files are ignored. Use regular local files, up to 8 MiB each and 32 MiB combined. Individual engines can impose tighter limits.</li><li>Review runs use a temporary local copy and reread the named inputs before returning facts. Use an approved temporary directory. An interrupted run can leave temporary files.</li><li>Keep amounts in the reported currency and unit. Never add overlapping exposure across reports. A missing value is unknown.</li><li>Keep the receipt private. It can expose commercial values even without raw rows. Recheck source freshness, permissions and earlier decisions before taking action. No command here sends, writes back to a provider or grants approval.</li></ul>
+<p><a href="#doc-security">Privacy and reporting</a> · <a href="#doc-docs--design--readme">Type and illustration notices</a></p><p class="raw"><a href="docs/bring-your-data.md">Markdown source</a> · <a href="#doc-readme">Back to overview</a></p></article>
+<article id="doc-docs--decision-note" tabindex="-1" aria-label="Which approvals depend on the corrected office?"><h1 id="doc-docs--decision-note___which-approvals-depend-on-the-corrected-office">Which approvals depend on the corrected office?</h1>
+<p><strong>Reopen territory and commission in order.</strong> One decision is directly affected, a second waits for the first, and one unrelated approval keeps its existing evidence.</p>
+<h2 id="doc-docs--decision-note___run-the-first-decision">Run the first decision</h2>
+<p>From the repository root, run these commands one at a time with the <a href="#doc-readme">documented runtime</a>. They create a new folder of fictional data next to the checkout. Use an empty destination. Leave the first folder unchanged for comparison.</p>
+<pre><code>python -I -B -S handoff.py --init ../approval-impact-input
+python -I -B -S handoff.py --folder ../approval-impact-input</code></pre>
+<p>Expect <strong><code>HOLD</code> (exit 3)</strong>. Check the <a href="docs/example-decision.json">first decision</a> before interpreting a nonzero exit. The program cannot authorize an operational change.</p>
+<h2 id="doc-docs--decision-note___change-one-thing">Change one thing</h2>
+<p>Create a second copy of the practice data.</p>
+<pre><code>python -I -B -S handoff.py --init ../approval-impact-second</code></pre>
+<p>In the practice folder, use <code>examples/approvals/incomplete.json</code> from the repository in place of <code>register.json</code>. Leave the queue and correction receipt intact.</p>
+<pre><code>python -I -B -S handoff.py --folder ../approval-impact-second</code></pre>
+<p>Expect <strong><code>UNVERIFIED</code> (exit 4)</strong>. An incomplete register prevents the owner from establishing the affected set. Do not call an absent approval unaffected. Obtain the full register first. Compare the <a href="docs/changed-decision.json">second decision</a> with the first. An invalid or unverified input supplies no decision amounts.</p>
+<h2 id="doc-docs--decision-note___take-it-to-the-owner">Take it to the owner</h2>
+<p><strong>Approval register owner</strong> · Give the first owner the correction and its original receipt. Keep downstream reviewers waiting until the dependency is resolved. Preserve the unrelated credit evidence and its original scope.</p>
+<p>Keep this note in the approved internal system. Use a reference to restricted evidence instead of copying rows into the note.</p>
+<div class="table" tabindex="0"><table><thead><tr><th>Record</th><th>What the next person needs</th></tr></thead><tbody><tr><td>Decision</td><td>The request, scope and action still blocked</td></tr><tr><td>Evidence</td><td>Source revision, cutoff with timezone and private reference</td></tr><tr><td>Accountability</td><td>Responsible owner, original deadline and next review time</td></tr><tr><td>Resolution</td><td>Decision, approving person, time and a way to check the result</td></tr></tbody></table></div>
+<h2 id="doc-docs--decision-note___check-the-next-cycle">Check the next cycle</h2>
+<p>Track decisions reopened per correction and how long dependent decisions wait. Inspect unchanged decisions for missing prerequisites before counting avoided work.</p>
+<p><a href="#doc-docs--bring-your-data">Map your data</a> · <a href="#doc-docs--operator-guide">Operating limits</a> · <a href="#doc-readme">Return to Approval Impact</a></p><p class="raw"><a href="docs/decision-note.md">Markdown source</a> · <a href="#doc-readme">Back to overview</a></p></article>
+<article id="doc-docs--design--readme" tabindex="-1" aria-label="Type and illustrations"><h1 id="doc-docs--design--readme___type-and-illustrations">Type and illustrations</h1>
+<p>The original portfolio and Motive Graph drawings use the same ink, cobalt and paper palette as the sites. The drawings and marks retain their own ownership.</p>
+<p>The embedded typefaces come with their own terms. Read the notices for <a href="docs/design/geist-OFL.txt">Geist</a>, <a href="docs/design/ibm-plex-mono-OFL.txt">IBM Plex Mono</a> and <a href="docs/design/newsreader-OFL.txt">Newsreader</a>.</p><p class="raw"><a href="docs/design/README.md">Markdown source</a> · <a href="#doc-readme">Back to overview</a></p></article>
+<article id="doc-docs--replay" tabindex="-1" aria-label="Replay the decision"><h1 id="doc-docs--replay___replay-the-decision">Replay the decision</h1>
+<p><a href="#doc-readme">Overview</a> · <a href="#doc-docs--operator-guide">Operator guide</a> · <a href="docs/results.json">Original outputs</a></p>
+<p>Run each command from the root. Exit codes belong to the underlying program. The separate rehearsal command compares each output with the original example.</p>
+<h2 id="doc-docs--replay___trace-approvals">Trace approvals</h2>
+<pre><code>python -I -B -S review.py examples/approvals/queue.json examples/approvals/readback.json examples/approvals/register.json</code></pre>
+<p>Expected process exit <code>3</code>.</p>
+<p>The territory decision used the old branch directly. Commission depended on territory. Credit has no changed declared fact.</p>
+<h2 id="doc-docs--replay___register-incomplete">Register incomplete</h2>
+<pre><code>python -I -B -S review.py examples/approvals/queue.json examples/approvals/readback.json examples/approvals/incomplete.json</code></pre>
+<p>Expected process exit <code>2</code>.</p>
+<p>The incomplete register cannot establish what is unaffected. Exit 2 distinguishes invalid input from a valid hold.</p>
+<h2 id="doc-docs--replay___before-accepting-a-different-result">Before accepting a different result</h2>
+<ol><li>Save the original input and the rule or cutoff in force. Record who supplied each.</li><li>Change one fact in a separate copy. Write down the result you expect before running it.</li><li>Compare the complete evidence with a person who owns that decision. Stop on an unexplained difference.</li></ol>
+<h3 id="doc-docs--replay___a-useful-challenge">A useful challenge</h3>
+<p>Replace the register with <a href="examples/approvals/incomplete.json">the incomplete version</a>. Expect INVALID with reason REGISTER. Treat missing coverage as unknown. A missing dependency cannot justify keeping an approval.</p>
+<h3 id="doc-docs--replay___boundary">Boundary</h3>
+<p>The calculation can follow only declared relationships. Completeness is an assertion from the register owner. No result can certify the absence of undocumented policy, change pay or amend a CRM record.</p><p class="raw"><a href="docs/replay.md">Markdown source</a> · <a href="#doc-readme">Back to overview</a></p></article>
+<article id="doc-docs--shared-materials" tabindex="-1" aria-label="Files also available in Revenue Skills"><h1 id="doc-docs--shared-materials___files-also-available-in-revenue-skills">Files also available in Revenue Skills</h1>
+<p>These files in Approval Impact 0.3.0 match the corresponding files distributed in Revenue Skills 0.3.0 byte for byte. The paths start at the root of each repository.</p>
+<div class="table" tabindex="0"><table><thead><tr><th>Approval Impact</th><th>Revenue Skills</th></tr></thead><tbody><tr><td><code>motivegraph/catalog.json</code></td><td><code>skills/gtm-motive-brief/scripts/motivegraph/catalog.json</code></td></tr><tr><td><code>motivegraph/contract.py</code></td><td><code>skills/gtm-motive-brief/scripts/motivegraph/contract.py</code></td></tr></tbody></table></div>
+<h2 id="doc-docs--shared-materials___which-copy-are-you-using">Which copy are you using?</h2>
+<p>For the copies in Revenue Skills, see its <a href="https://github.com/ai-gtm-co/revenue-skills/blob/v0.3.0/LICENSE">MIT license</a> and <a href="https://github.com/ai-gtm-co/revenue-skills/blob/v0.3.0/NOTICE.md">scope and exclusions</a>. Keep the applicable notices with any material you redistribute. Brand artwork and third-party assets have separate terms.</p>
+<p>The table identifies specific matches at this version. It does not extend the Revenue Skills license to the rest of this project or limit rights received with other copies. Check the <a href="LICENSE">project terms</a> and <a href="#doc-docs--design--readme">design notices</a> for this edition.</p>
+<p><a href="#doc-readme">Return to Approval Impact</a></p><p class="raw"><a href="docs/shared-materials.md">Markdown source</a> · <a href="#doc-readme">Back to overview</a></p></article>
+<article id="doc-contributing" tabindex="-1" aria-label="Report a discrepancy"><h1 id="doc-contributing___reproduce-a-discrepancy">Reproduce a discrepancy</h1>
+<p>Start with a working example on an unmodified copy. Run <code>python -I -B -S try_case.py</code> and preserve its exit code. The <a href="#doc-docs--replay">replay notes</a> distinguish individual decisions from the complete rehearsal.</p>
+<h2 id="doc-contributing___try-one-change">Try one change</h2>
+<p>Replace the register with the incomplete version. Expect INVALID with reason REGISTER. Treat missing coverage as unknown. A missing dependency cannot justify keeping an approval.</p>
+<h2 id="doc-contributing___what-makes-a-useful-report">What makes a useful report</h2>
+<ul><li>Record the version and runtime, the command, and one fictional input that isolates the problem.</li><li>State the decision you expected and the governing rule. Describe the actual result, which field differs and who would act on it.</li><li>Include the smallest proposed correction and an example that should stay unchanged. Preserve the existing terms.</li></ul>
+<p><a href="#doc-security">Safe use</a> · <a href="#doc-readme">Overview</a></p><p class="raw"><a href="CONTRIBUTING.md">Markdown source</a> · <a href="#doc-readme">Back to overview</a></p></article>
+<article id="doc-security" tabindex="-1" aria-label="Safe use"><h1 id="doc-security___safe-use-of-approval-impact">Safe use of Approval Impact</h1>
+<p>The calculation can follow only declared relationships. Completeness is an assertion from the register owner. No result can certify the absence of undocumented policy, change pay or amend a CRM record.</p>
+<p>Run only a trusted local copy. Use small, permitted records in a dedicated folder. Keep the original exports, review notes and any sensitive output outside version control. A random-looking reference can still identify a customer. Do not attach a live file, screenshot, receipt or log to a public report.</p>
+<p>For a sensitive finding, stop using the affected path. Contact the repository owner through an established private channel. Include the affected version, the command with invented filenames and a minimal fictional reproduction. Keep any original evidence under the data owner’s controls.</p>
+<p><a href="#doc-docs--operator-guide">Operating limits</a> · <a href="#doc-contributing">Report a discrepancy</a></p>
+<h2 id="doc-security___private-reporting-on-github">Private reporting on GitHub</h2>
+<p>If the Security tab offers <strong>Report a vulnerability</strong>, use the private form with fictional data. Otherwise use a verified private channel with <strong>samuelgtm</strong>. Keep the report local until a private channel is available. Never post sensitive details in an issue or a pull request.</p><p class="raw"><a href="SECURITY.md">Markdown source</a> · <a href="#doc-readme">Back to overview</a></p></article></main></div>
+<script>
+const pages=[...document.querySelectorAll('article')], items=[...document.querySelectorAll('nav a')]
+const aside=document.querySelector('aside'), menu=aside.querySelector('button'), search=document.querySelector('#find')
+const index=pages.map((p,i)=>(items[i].textContent+' '+p.textContent).toLowerCase())
+function filter(){
+  const words=search.value.toLowerCase().trim().split(/\s+/)
+  items.forEach((item,i)=>{item.hidden=!words.every(w=>index[i].includes(w))})
+  document.querySelector('.nothing').hidden=items.some(el=>!el.hidden)
+}
+function setMenu(open){
+  aside.classList.toggle('open',open)
+  menu.setAttribute('aria-expanded',String(open))
+  if(open) search.focus()
+}
+function display(focus){
+  const target=document.getElementById(location.hash.slice(1))||pages[0]
+  const here=target.closest('article')||pages[0]
+  setMenu(false)
+  if(search.value){search.value="";filter()}
+  items.forEach((a,i)=>{
+    pages[i].hidden=pages[i]!==here
+    if (pages[i]===here) a.setAttribute('aria-current','page')
+    else a.removeAttribute('aria-current')
+  })
+  if (focus) here.focus({preventScroll:true})
+  if(here===target) window.scrollTo(0,0)
+  else target.scrollIntoView()
+}
+search.addEventListener('input',filter)
+menu.addEventListener('click',()=>setMenu(!aside.classList.contains('open')))
+aside.addEventListener('keydown',e=>{if(e.key==='Escape'&&aside.classList.contains('open')){setMenu(false);menu.focus()}})
+document.addEventListener('click',e=>{
+  const link=e.target.closest('a')
+  if (link&&link.hash&&link.hash===location.hash&&link.pathname===location.pathname) display(true)
+})
+window.addEventListener('hashchange',()=>display(true))
+document.documentElement.classList.add('enhanced')
+display(false)
+</script></body></html>
