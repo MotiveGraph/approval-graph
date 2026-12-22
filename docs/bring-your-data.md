@@ -4,22 +4,11 @@
 
 **Approval register owner** · Order rechecks by dependency after the steward records a correction.
 
-## Reproduce the supplied decision
-
-Use Python 3.12 from the root of a complete copy. The commands use the standard library. No service or package installation is required.
-
-~~~sh
-python -I -B -S handoff.py --describe
-python -I -B -S handoff.py --example
-~~~
-
-**HOLD** · One changed site reopens two decisions. Credit retains its evidence.
-
-Territory can begin first. Commission must wait until that review is complete. A wave reports the number of eligible reviews after the previous wave resolves. It cannot certify that anyone has acted.
-
-[Inspect the fictional decision](example-decision.json). Send the first wave to the register owners. Recheck dependencies before the next wave.
+[Map the files](#input-map) · [Read the decision](#what-to-take-to-the-meeting) · [Run the supplied case](#reproduce-the-supplied-decision)
 
 ## Set up a separate folder
+
+Use Python 3.12 from the root of a complete copy. The commands use the standard library. No service or package installation is required.
 
 Run both lines once unchanged to practice. The first creates a new sibling folder containing fictional inputs. The second reads that folder and returns the same decision in supplied mode. A copied example is still fictional.
 
@@ -45,6 +34,8 @@ Use the register for the same snapshot. Counts by wave assume that all previous 
 [See the changed decision](changed-decision.json) · Expected state `UNVERIFIED`.
 
 ## What to take to the meeting
+
+**Approval register owner** — Use `direct` and `ready_by_wave` to size the review, then open the register to identify the owners. The `unchanged` count is only as reliable as the register.
 
 Name the first reviewer and agree on evidence needed before the next dependency can reopen.
 
@@ -76,6 +67,19 @@ The result contains a state, an owner, the scope of the check and the next actio
 Reconcile the original queue with the actual receipt. Obtain a complete register with verified prerequisites.
 
 A completed replay and a decision answer different questions. The replay can pass while the decision is HOLD. Missing evidence can also cause a parser to reject a file. Treat every nonzero status as a stop.
+
+## Reproduce the supplied decision
+
+~~~sh
+python -I -B -S handoff.py --describe
+python -I -B -S handoff.py --example
+~~~
+
+**HOLD** · One changed site reopens two decisions. Credit retains its evidence.
+
+Territory can begin first. Commission must wait until that review is complete. A wave reports the number of eligible reviews after the previous wave resolves. It cannot certify that anyone has acted.
+
+[Inspect the fictional decision](example-decision.json). Send the first wave to the register owners. Recheck dependencies before the next wave.
 
 ## Local operating limits
 

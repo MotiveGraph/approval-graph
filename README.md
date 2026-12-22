@@ -1,26 +1,21 @@
 <h1><picture>
   <source media="(max-width: 600px)" srcset="docs/cover-small.svg">
-  <img src="docs/cover.svg" width="1200" alt="Approval Graph · A branch change reopens territory and commission. Credit keeps its original evidence. Fictional example.">
+  <img src="docs/cover.svg" width="1200" alt="Approval Graph · Reopen the decisions that used a corrected CRM field.">
 </picture></h1>
 
-[**Run the example**](#run-the-example) &nbsp; · &nbsp; [Compare two decisions](docs/decision-note.md) &nbsp; · &nbsp; [Use your data](docs/bring-your-data.md) &nbsp; · &nbsp; [Operator guide](docs/operator-guide.md) &nbsp; · &nbsp; [Input](examples/approvals/register.json) &nbsp; · &nbsp; [Saved results](docs/results.json) &nbsp; · &nbsp; [Source](motivegraph/approval_impact.py)
+**Trace a correction from one CRM field to every approval that relied on it.** A site change can reopen territory ownership and commission while the evidence for credit remains intact.
 
-**A branch change reopens territory and commission. Credit keeps its original evidence.**
+[**Use your data**](#use-your-own-data) &nbsp; · &nbsp; [Output JSON](docs/example-decision.json) &nbsp; · &nbsp; [Register format](examples/approvals/register.json) &nbsp; · &nbsp; [Dependency traversal](motivegraph/approval_impact.py)
 
-An operator corrects the branch on one deal. Territory used the old branch. Payroll depends on that approval. Finance used the expected site and currency, both unchanged. Reopening all three reviews would hide the reason each owner was involved.
-
-## Run the example
-
-Open a terminal at the root of the extracted folder. Use Python 3.12. The fictional example runs locally without installing packages or connecting an account.
-
-~~~sh
-python -I -B -S try_case.py
-python -I -B -S try_case.py --json
-~~~
-
-The first command checks each saved outcome. The second prints the evidence behind it. Exit 0 from the rehearsal means the outputs match, including any holds. Open [Review.html](Review.html) locally to make your own call and compare the outcomes.
+| Review order after a correction | What to expect |
+| --- | --- |
+| **Bring** | A branch queue, a readback of the reviewed decision and a register of approval dependencies. |
+| **Read** | The first reviews that can start, downstream approvals that must wait and decisions whose evidence is unchanged. |
+| **Approval register owner** | Give each register owner the affected decisions in dependency order. Recheck the register before later reviews begin. |
 
 ## Which owners need to revisit their decisions?
+
+In this fictional register, territory used the old office. Commission depends on territory. Credit relies on independent evidence.
 
 <picture>
   <source media="(max-width: 600px)" srcset="docs/decision-small.svg">
@@ -34,13 +29,53 @@ The first command checks each saved outcome. The second prints the evidence behi
 
 Read the [queue before correction](examples/approvals/queue.json) beside the [recorded result](examples/approvals/readback.json). Trace the same event, snapshot and deal through the register.
 
+[Saved outcomes](docs/results.json)
+
+## Use your own data
+
+Use Python 3.12 in the project root. Start in a private workspace with a new sibling folder. The first command creates sample files. The second reads that folder locally.
+
+~~~sh
+python -I -B -S handoff.py --init ../approval-impact-input
+python -I -B -S handoff.py --folder ../approval-impact-input
+~~~
+
+Keep the original export read-only. Follow the [input map](docs/bring-your-data.md#input-map) to replace the sample files together for one authorized review. Run only the `--folder` command again. Keep the inputs and results outside Git.
+
+**Read the result.** Use `direct` and `ready_by_wave` to size the review, then open the register to identify the owners. The `unchanged` count is only as reliable as the register.
+
+[Operator guide](docs/operator-guide.md) · [Decision schema](docs/decision.schema.json) · [Save the decision privately](docs/bring-your-data.md#save-the-decision-privately)
+
+## Review a folder
+
+The folder command uses fictional inputs for this run. One changed site reopens two decisions. Credit retains its evidence.
+
+~~~sh
+python -I -B -S handoff.py --example
+~~~
+
+Expect `HOLD` and exit 3. Send the first wave to the register owners. Recheck dependencies before the next wave.
+
+[Set up your own folder](docs/bring-your-data.md) · [Expected summary](docs/example-decision.json) · [Change one condition](docs/changed-decision.json) · [Command reference](workflow.json)
+
+## Run the example
+
+From the project root, use Python 3.12 to run the fictional case locally.
+
+~~~sh
+python -I -B -S try_case.py
+python -I -B -S try_case.py --json
+~~~
+
+Use `--json` to inspect the evidence. A successful replay can include a held decision. Open [Review.html](Review.html) locally to compare the outcomes.
+
 ## How the decision works
 
 Validate the before and after evidence against the same handoff. Find direct dependencies on the changed fact, then follow declared prerequisites. Require a complete, acyclic register with an owner for every relation. An incomplete register must produce no recommendation.
 
 ## Change the inputs
 
-Copy the necessary inputs to a private folder outside the repository. Preserve a baseline and use a separate, authorized source for the facts that govern the decision. Start with the bundled example below.
+Try one change in a separate practice copy. Keep the original as a baseline.
 
 ~~~sh
 python -I -B -S review.py examples/approvals/queue.json examples/approvals/readback.json examples/approvals/register.json
@@ -56,23 +91,13 @@ Send the territory evidence to sales operations first. Once that review is resol
 
 The calculation can follow only declared relationships. Completeness is an assertion from the register owner. No result can certify the absence of undocumented policy, change pay or amend a CRM record.
 
-## Review a folder
-
-One changed site reopens two decisions. Credit retains its evidence. This is the fictional input for the folder command.
-
-~~~sh
-python -I -B -S handoff.py --example
-~~~
-
-Expect `HOLD` and exit 3. Send the first wave to the register owners. Recheck dependencies before the next wave.
-
-[Set up your own folder](docs/bring-your-data.md) · [Expected summary](docs/example-decision.json) · [Change one condition](docs/changed-decision.json) · [Command reference](workflow.json)
-
 ## In the next review
 
 Track decisions reopened per correction and how long dependent decisions wait. Inspect unchanged decisions for missing prerequisites before counting avoided work.
 
 [Compare both results and prepare the owner’s decision note](docs/decision-note.md)
+
+If the write timed out, first verify the original event. [Delivery Recovery](https://github.com/MotiveGraph/delivery-recovery) demonstrates a readback in a local simulator.
 
 ## Scope and feedback
 
