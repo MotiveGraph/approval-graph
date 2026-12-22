@@ -46,4 +46,4 @@ Keep this note in the approved internal system. Use a reference to restricted ev
 
 Track decisions reopened per correction and how long dependent decisions wait. Inspect unchanged decisions for missing prerequisites before counting avoided work.
 
-[Map your data](bring-your-data.md) · [Operating limits](operator-guide.md) · [Return to Approval Impact](../README.md)
+[Map your data](bring-your-data.md) · [Operating limits](operator-guide.md) · [Return to Approval Graph](../README.md)

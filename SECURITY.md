@@ -1,4 +1,4 @@
-# Safe use of Approval Impact
+# Safe use of Approval Graph
 
 The calculation can follow only declared relationships. Completeness is an assertion from the register owner. No result can certify the absence of undocumented policy, change pay or amend a CRM record.
 

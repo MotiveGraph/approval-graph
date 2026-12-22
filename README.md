@@ -1,6 +1,6 @@
 <h1><picture>
   <source media="(max-width: 600px)" srcset="docs/cover-small.svg">
-  <img src="docs/cover.svg" width="1200" alt="Approval Impact · A branch change reopens territory and commission. Credit keeps its original evidence. Fictional example.">
+  <img src="docs/cover.svg" width="1200" alt="Approval Graph · A branch change reopens territory and commission. Credit keeps its original evidence. Fictional example.">
 </picture></h1>
 
 [**Run the example**](#run-the-example) &nbsp; · &nbsp; [Compare two decisions](docs/decision-note.md) &nbsp; · &nbsp; [Use your data](docs/bring-your-data.md) &nbsp; · &nbsp; [Operator guide](docs/operator-guide.md) &nbsp; · &nbsp; [Input](examples/approvals/register.json) &nbsp; · &nbsp; [Saved results](docs/results.json) &nbsp; · &nbsp; [Source](motivegraph/approval_impact.py)

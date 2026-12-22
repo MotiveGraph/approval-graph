@@ -1,4 +1,4 @@
-# Approval Impact
+# Approval Graph
 
 > Order rechecks by dependency after the steward records a correction.
 
