@@ -5,7 +5,7 @@
 
 **Trace a correction from one CRM field to every approval that relied on it.** A site change can reopen territory ownership and commission while the evidence for credit remains intact.
 
-[Run an agent review](docs/agent-run.md) · [Compare runs](docs/agent-run.md#compare-two-reviews)
+[Agent starter](docs/starter.md) · [Run an agent review](docs/agent-run.md) · [Compare runs](docs/agent-run.md#compare-two-reviews)
 
 [**Use your data**](#use-your-own-data) &nbsp; · &nbsp; [Output JSON](docs/example-decision.json) &nbsp; · &nbsp; [Register format](examples/approvals/register.json) &nbsp; · &nbsp; [Dependency traversal](motivegraph/approval_impact.py)
 
@@ -44,6 +44,20 @@ python -I -B -S review.py PRIVATE/current.json PRIVATE/readback.json PRIVATE/reg
 ~~~
 
 The transfer has to match the snapshot, deal, review slot, owner, view, grant revision and original deadline. The correction must come after scheduling. Review the directly affected territory first. Where commission depends on that territory, keep it waiting. Preserve an independent credit decision if its evidence still holds. The report grants no permission to change pay or update a CRM.
+
+## Which approvals can still stand?
+
+Fictional replay with one change to the input.
+
+| Approval register | Complete | Partial |
+| --- | --- | --- |
+| Reviews to reopen | 2 decisions | Unknown |
+| Unaffected decisions | 1 decision | Unknown |
+| Review | [HOLD](docs/example-decision.json) | [UNVERIFIED](docs/changed-decision.json) |
+
+The complete register puts territory review before commission review. With one part missing, the reviewer cannot clear the other decisions. Request the full register.
+
+[Reproduce the change](docs/bring-your-data.md) · [Copy an agent prompt](docs/starter.md) · [See the correction route](https://github.com/ai-gtm-co/revenue-skills/blob/main/docs/routes.md#correction)
 
 ## Use your own data
 
