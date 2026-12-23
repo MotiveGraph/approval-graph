@@ -133,7 +133,7 @@ button{border:1px solid var(--rule);color:var(--link);background:var(--paper);bo
 <p>Read the <a href="examples/approvals/queue.json">queue before correction</a> beside the <a href="examples/approvals/readback.json">recorded result</a>. Trace the same event, snapshot and deal through the register.</p>
 <p><a href="docs/results.json">Saved outcomes</a></p>
 <h2 id="doc-readme___check-a-transferred-case">Check a transferred case</h2>
-<p>After <a href="https://github.com/samuelgtm/deal-triage">Deal Triage</a> verifies a reassignment, use the <strong>receiving reviewer’s queue from before the correction</strong>. Supply the actual decision readback and the register in force at that time.</p>
+<p>After <a href="https://github.com/samuelgtm/lead-routing/tree/main/deal-triage">Deal Triage</a> verifies a reassignment, use the <strong>receiving reviewer’s queue from before the correction</strong>. Supply the actual decision readback and the register in force at that time.</p>
 <pre><code>python -I -B -S review.py PRIVATE/current.json PRIVATE/readback.json PRIVATE/register.json --assignment PRIVATE/transfer.json --memo</code></pre>
 <p>The transfer has to match the snapshot, deal, review slot, owner, view, grant revision and original deadline. The correction must come after scheduling. Review the directly affected territory first. Where commission depends on that territory, keep it waiting. Preserve an independent credit decision if its evidence still holds. The report grants no permission to change pay or update a CRM.</p>
 <h2 id="doc-readme___use-your-own-data">Use your own data</h2>

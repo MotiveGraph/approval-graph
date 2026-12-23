@@ -37,7 +37,7 @@ Read the [queue before correction](examples/approvals/queue.json) beside the [re
 
 ## Check a transferred case
 
-After [Deal Triage](https://github.com/samuelgtm/deal-triage) verifies a reassignment, use the **receiving reviewer’s queue from before the correction**. Supply the actual decision readback and the register in force at that time.
+After [Deal Triage](https://github.com/samuelgtm/lead-routing/tree/main/deal-triage) verifies a reassignment, use the **receiving reviewer’s queue from before the correction**. Supply the actual decision readback and the register in force at that time.
 
 ~~~sh
 python -I -B -S review.py PRIVATE/current.json PRIVATE/readback.json PRIVATE/register.json --assignment PRIVATE/transfer.json --memo
