@@ -63,11 +63,12 @@ The complete register puts territory review before commission review. With one p
 
 **Bring these records.** A proposed work queue, the decision register and an independent readback with matching references. [Field map](docs/bring-your-data.md#input-map) · [Next review](https://github.com/samuelgtm/lead-routing)
 
-From this checkout, use Python 3.12. Create `../packets` once in a private folder outside Git. The first command creates a fictional packet. The second produces a local decision.
+From this checkout, use Python 3.12. Create `../packets` once in a private folder outside Git. The first command creates a fictional packet. [Preflight](docs/agent-run.md#check-the-packet-before-review) checks the inputs. The last command checks that the same files reached the decision.
 
 ~~~sh
 python -I -B -S agent.py init ../packets/approval-graph
-python -I -B -S agent.py run ../packets/approval-graph --save ../approval-graph-decision.json
+python -I -B -S agent.py preflight ../packets/approval-graph --save ../approval-graph-ready.json
+python -I -B -S agent.py run ../packets/approval-graph --expect ../approval-graph-ready.json --save ../approval-graph-decision.json
 ~~~
 
 **Expected result · `HOLD`.** One decision is directly affected, one must wait and two need another review. Trace the dependencies before releasing work. A business hold exits with code 3.
