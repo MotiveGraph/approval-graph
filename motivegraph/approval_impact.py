@@ -9,7 +9,16 @@ import re
 from .contract import Invalid, decode, fields, identifier, mapping, names, require, sequence
 
 
-def impact(packet, result, register):
+from datetime import datetime
+
+
+def clock(value):
+    require(type(value) is str and re.fullmatch(r"[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z", value),
+            "CLOCK")
+    return datetime.fromisoformat(value)
+
+
+def impact(packet, result, register, assignment=None):
     require(packet["schema"] == "branch-queue/1" and result["schema"] == "decision-readback/1"
             and result["authority"] == packet["authority"] == "none"
             and packet["admission"] == "READY_FOR_REVIEW", "SOURCE")
@@ -29,6 +38,18 @@ def impact(packet, result, register):
             and all(re.fullmatch("branch-[a-f0-9]{16}", effect[k]) for k in ("before", "after")),
             "RECEIPT_SCOPE")
     row = rows[0]
+    require(result["external_actions"] == packet["external_actions"] == 0 and receipt["authority"] == "none"
+            and row["due"] == receipt["due"] and clock(packet["as_of"]) <= clock(receipt["at"])
+            and receipt["at"] == effect["recorded_at"], "RECEIPT_CLOCK")
+    clock(row["due"])
+    if assignment is not None:
+        require(assignment["schema"] == "review-transfer/1" and assignment["authority"] == "none"
+                and assignment["external_actions"] == 0 and assignment["state"] == "HOLD"
+                and assignment["snapshot"] == packet["snapshot"] and assignment["reference"] == ref
+                and assignment["owner"] == packet["operator"] and assignment["prior_owner"] != assignment["owner"]
+                and assignment["revision"] == packet["grant_revision"] and assignment["view"] == row["view"]
+                and assignment["due"] == row["due"] and assignment["assignment"] == "REVIEW"
+                and clock(packet["as_of"]) <= clock(assignment["at"]) <= clock(receipt["at"]), "CHECK_TRANSFER")
     require(row["observed"] == effect["before"] and receipt["decision"] in row["actions"] and
             (effect["after"] == row["expected"] if receipt["decision"] == "correct" else
              effect["before"] == row["expected"]), "WRONG_BRANCH")
@@ -68,11 +89,15 @@ def impact(packet, result, register):
                 ready.append(child)
     require(len(joined) == len(rules), "DEPENDENCY_CYCLE")
     changed = [joined[k] for k in sorted(joined) if joined[k]["recheck"]]
-    return dict(schema="approval-impact/1", snapshot=packet["snapshot"], reference=ref,
+    report = dict(schema="approval-impact/1", snapshot=packet["snapshot"], reference=ref,
                 before=effect["before"], after=effect["after"], event=receipt["event"],
                 state="HOLD" if changed else "REVIEW", recheck=changed,
                 unchanged_on_declared_facts=sorted(set(joined) - {v["id"] for v in changed}),
                 authority="none", external_actions=0)
+    if assignment:
+        report["assignment"] = dict(owner=receipt["owner"], due=receipt["due"], event=receipt["event"],
+                                    review_at=assignment["at"], overdue=receipt["at"] > receipt["due"])
+    return report
 
 
 def read(path):
@@ -85,11 +110,16 @@ if __name__ == "__main__":
     for key in ("queue", "readback", "register"):
         p.add_argument(key, type=Path)
     p.add_argument("--memo", action="store_true")
+    p.add_argument("--assignment", type=Path, help="Verify the Deal Triage transfer for this correction")
     args = p.parse_args()
     try:
-        report = impact(read(args.queue), read(args.readback), read(args.register))
+        report = impact(read(args.queue), read(args.readback), read(args.register),
+                        read(args.assignment) if args.assignment else None)
         if args.memo:
             print(report["state"], report["reference"], report["before"], "->", report["after"])
+            if "assignment" in report:
+                a = report["assignment"]
+                print("Reviewer", a["owner"], "original deadline", a["due"], "late" if a["overdue"] else "on time")
             for row in sorted(report["recheck"], key=lambda r: not r["direct"]):
                 print(row["id"], row["owner"], "direct" if row["direct"] else "via " + ", ".join(row["via"]))
             print("Unchanged on declared facts", ", ".join(report["unchanged_on_declared_facts"]) or "none")

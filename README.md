@@ -13,6 +13,8 @@
 | **Read** | The first reviews that can start, downstream approvals that must wait and decisions whose evidence is unchanged. |
 | **Approval register owner** | Give each register owner the affected decisions in dependency order. Recheck the register before later reviews begin. |
 
+Run `python -I -B -S handoff.py --example --brief` for a short decision with the example files. Add `--brief` to your `--folder` command for the same view of a private export. The saved JSON keeps the exact values for reconciliation.
+
 ## Which owners need to revisit their decisions?
 
 In this fictional register, territory used the old office. Commission depends on territory. Credit relies on independent evidence.
@@ -30,6 +32,16 @@ In this fictional register, territory used the old office. Commission depends on
 Read the [queue before correction](examples/approvals/queue.json) beside the [recorded result](examples/approvals/readback.json). Trace the same event, snapshot and deal through the register.
 
 [Saved outcomes](docs/results.json)
+
+## Check a transferred case
+
+After [Deal Triage](https://github.com/samuelgtm/deal-triage) verifies a reassignment, use the **receiving reviewer’s queue from before the correction**. Supply the actual decision readback and the register in force at that time.
+
+~~~sh
+python -I -B -S review.py PRIVATE/current.json PRIVATE/readback.json PRIVATE/register.json --assignment PRIVATE/transfer.json --memo
+~~~
+
+The transfer has to match the snapshot, deal, review slot, owner, view, grant revision and original deadline. The correction must come after scheduling. Review the directly affected territory first. Where commission depends on that territory, keep it waiting. Preserve an independent credit decision if its evidence still holds. The report grants no permission to change pay or update a CRM.
 
 ## Use your own data
 
