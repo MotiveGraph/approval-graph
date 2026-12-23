@@ -59,6 +59,37 @@ The complete register puts territory review before commission review. With one p
 
 [Reproduce the change](docs/bring-your-data.md) · [Copy an agent prompt](docs/starter.md) · [See the correction route](https://github.com/ai-gtm-co/revenue-skills/blob/main/docs/routes.md#correction)
 
+## Recheck decisions after an owner change
+
+**Bring these records.** A proposed work queue, the decision register and an independent readback with matching references. [Field map](docs/bring-your-data.md#input-map) · [Next review](https://github.com/samuelgtm/lead-routing)
+
+From this checkout, use Python 3.12. Create `../packets` once in a private folder outside Git. The first command creates a fictional packet. The second produces a local decision.
+
+~~~sh
+python -I -B -S agent.py init ../packets/approval-graph
+python -I -B -S agent.py run ../packets/approval-graph --save ../approval-graph-decision.json
+~~~
+
+**Expected result · `HOLD`.** One decision is directly affected, one must wait and two need another review. Trace the dependencies before releasing work. A business hold exits with code 3.
+
+For a real review, build a separate packet from one authorized export set. Replace every sample file together and use fresh output names. The required paths inside `approval-graph/` are `queue.json`, `readback.json`, `register.json`.
+
+<details>
+<summary>Open this review in Revenue desk</summary>
+
+Use the matching [Revenue Skills installation](https://github.com/ai-gtm-co/revenue-skills/blob/main/docs/team.md) alongside this checkout. Start here, then switch into the sibling directory.
+
+~~~sh
+cd ../revenue-skills
+python -I -B -S gtm.py workspace ../packets --out ../approval-graph-cut
+python -I -B -S gtm.py run-all ../approval-graph-cut --exports ../packets --only approval-graph --out ../approval-graph-checks
+python -I -B -S gtm.py dashboard ../approval-graph-cut --run ../approval-graph-checks --out ../approval-graph-desk.html
+~~~
+
+Open the local HTML file and select **Reviews** for the finding, next step and reviewer. Keep `approval-graph-checks/run.json` with the source cut. The [complete inbound review](https://github.com/ai-gtm-co/revenue-skills/blob/main/docs/team.md#inbound) requires the other packets too.
+
+</details>
+
 ## Use your own data
 
 Use Python 3.12 in the project root. Start in a private workspace with a new sibling folder. The first command creates sample files. The second reads that folder locally.
