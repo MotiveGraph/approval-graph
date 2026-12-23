@@ -5,6 +5,8 @@
 
 **Trace a correction from one CRM field to every approval that relied on it.** A site change can reopen territory ownership and commission while the evidence for credit remains intact.
 
+[Run an agent review](docs/agent-run.md) · [Compare runs](docs/agent-run.md#compare-two-reviews)
+
 [**Use your data**](#use-your-own-data) &nbsp; · &nbsp; [Output JSON](docs/example-decision.json) &nbsp; · &nbsp; [Register format](examples/approvals/register.json) &nbsp; · &nbsp; [Dependency traversal](motivegraph/approval_impact.py)
 
 | Review order after a correction | What to expect |
