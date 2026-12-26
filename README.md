@@ -164,3 +164,16 @@ If the write timed out, first verify the original event. [Delivery Recovery](htt
 Version 0.3.0. See the [MIT license](LICENSE). See the [scope and exclusions](NOTICE.md). After extraction, open [Handbook.html](Handbook.html) to search the guides offline. On GitHub the HTML links display source code. [Safe use](SECURITY.md) · [Report a discrepancy](CONTRIBUTING.md)
 
 [Files also available in Revenue Skills](docs/shared-materials.md) · [Type and illustration notices](docs/design/README.md)
+
+## Which approvals reopen?
+
+```sh
+python -I -B -S commercial.py examples/commercial/event.json examples/commercial/register.json --save ../impact.json --brief
+python -I -B -S commercial.py examples/commercial/event.json examples/commercial/register.json --prior ../impact.json --brief
+```
+
+The deal moved to a different seller. Coverage depends directly on that seller. Terms needs coverage and release needs terms. Credit used only the amount and currency. Its stated basis remains the same. Both runs exit 3. The second run keeps the holds visible and issues zero new task keys. A key is a deduplication input for a local queue. Nothing is written to the CRM.
+
+For your own [CRM Diff event](https://github.com/samuelgtm/crm-diff#did-the-commercial-owner-change), use an independently maintained [approval register](examples/commercial/register.json) for that exact deal. Match scope, references, both cut timestamps, original file hashes, revisions, counts and the reviewed event. Verify the review digest against the steward's separate record. Older approvals must state the facts they actually used. Bind money to currency. Declare missing dependencies before marking the register complete. Keep any input and output outside this repository.
+
+`deal_owner` means the seller on the deal. Each rule's `owner` is responsible for the approval. A reviewer transfer can change where a task goes without changing the underlying task key. New register content requires a fresh review. A stale snapshot, event mismatch, cycle or empty rule returns UNVERIFIED (4). A complete-looking register can still omit a real approval. Confirm its coverage independently.

@@ -1,0 +1,58 @@
+{
+  "schema": "commercial-approvals/1",
+  "scope": "a6073c223c9b8b794aee000ddc19b30f716d587f726aec0cfa73e21dab64dde0",
+  "reference": "deal-74cb10c0ca77589edea49af5",
+  "cuts": {
+    "current": {
+      "at": "2026-11-03T12:00:00Z",
+      "count": 2,
+      "revision": 7,
+      "sha256": "f40bdd6e37d8c86af350d280ea1ee4bc0e04a67b777de43c5c5a795d038f9435"
+    },
+    "prior": {
+      "at": "2026-11-02T12:00:00Z",
+      "count": 2,
+      "revision": 6,
+      "sha256": "8256d926aeb0f3de786291b6901b7cd3f748fcce47f43789be39419bf194a965"
+    }
+  },
+  "event": "0de3de8f465406cbe88288cf5449186de113af8432b5bf7ec3f4d482a1a7c514",
+  "complete": true,
+  "approvals": [
+    {
+      "id": "coverage",
+      "owner": "territories",
+      "facts": {
+        "deal_owner": "seller-5d3cdd3f071509f84e2e94c0"
+      },
+      "requires": []
+    },
+    {
+      "id": "terms",
+      "owner": "contract-desk",
+      "facts": {},
+      "requires": [
+        "coverage"
+      ]
+    },
+    {
+      "id": "credit",
+      "owner": "finance",
+      "facts": {
+        "amount_minor": 1250000,
+        "currency": "USD"
+      },
+      "requires": []
+    },
+    {
+      "id": "release",
+      "owner": "fulfilment",
+      "facts": {},
+      "requires": [
+        "terms",
+        "credit"
+      ]
+    }
+  ],
+  "review_sha256": "bb367cb7d4e25ccce82dc65036f48288c2b6811301e386228638ab8ff8fb61cf"
+}

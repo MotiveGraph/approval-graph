@@ -1,0 +1,41 @@
+{
+  "authority": "none",
+  "change": {
+    "after": {
+      "amount_minor": 1250000,
+      "currency": "USD",
+      "deal_owner": "seller-fa344959770a94ba353ca3ff"
+    },
+    "before": {
+      "amount_minor": 1250000,
+      "currency": "USD",
+      "deal_owner": "seller-5d3cdd3f071509f84e2e94c0"
+    },
+    "cuts": {
+      "current": {
+        "at": "2026-11-03T12:00:00Z",
+        "count": 2,
+        "revision": 7,
+        "sha256": "f40bdd6e37d8c86af350d280ea1ee4bc0e04a67b777de43c5c5a795d038f9435"
+      },
+      "prior": {
+        "at": "2026-11-02T12:00:00Z",
+        "count": 2,
+        "revision": 6,
+        "sha256": "8256d926aeb0f3de786291b6901b7cd3f748fcce47f43789be39419bf194a965"
+      }
+    },
+    "event": "0de3de8f465406cbe88288cf5449186de113af8432b5bf7ec3f4d482a1a7c514",
+    "reference": "deal-74cb10c0ca77589edea49af5",
+    "scope": "a6073c223c9b8b794aee000ddc19b30f716d587f726aec0cfa73e21dab64dde0"
+  },
+  "external_actions": 0,
+  "review": {
+    "decision": "confirmed",
+    "event": "0de3de8f465406cbe88288cf5449186de113af8432b5bf7ec3f4d482a1a7c514",
+    "reviewed_at": "2026-11-03T12:10:00Z",
+    "reviewed_by": "steward-1",
+    "schema": "commercial-review/1"
+  },
+  "schema": "commercial-event/1"
+}

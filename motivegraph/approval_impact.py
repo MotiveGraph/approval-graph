@@ -18,6 +18,28 @@ def clock(value):
     return datetime.fromisoformat(value)
 
 
+def downstream(rules, direct, dependencies):
+    # Topological traversal keeps both direct and transitive reasons without
+    # enumerating all paths through a highly connected approval graph.
+    children = {k: [] for k in rules}
+    remaining = {k: len(v) for k, v in dependencies.items()}
+    ready = sorted(k for k in rules if not remaining[k])
+    for child, parents in dependencies.items():
+        for parent in parents:
+            children[parent].append(child)
+    joined = {}
+    for key in ready:
+        via = sorted(p for p in dependencies[key] if joined[p]["recheck"])
+        joined[key] = dict(id=key, owner=rules[key]["owner"], direct=direct[key],
+                           via=via, recheck=direct[key] or bool(via))
+        for child in sorted(children[key]):
+            remaining[child] -= 1
+            if not remaining[child]:
+                ready.append(child)
+    require(len(joined) == len(rules), "DEPENDENCY_CYCLE")
+    return joined
+
+
 def impact(packet, result, register, assignment=None):
     require(packet["schema"] == "branch-queue/1" and result["schema"] == "decision-readback/1"
             and result["authority"] == packet["authority"] == "none"
@@ -70,24 +92,7 @@ def impact(packet, result, register, assignment=None):
         direct[k] = a["reference"] == ref and "observed" in facts
         dependencies[k] = deps
 
-    # Topological traversal keeps both direct and transitive reasons without
-    # enumerating all paths through a highly connected approval graph.
-    children = {k: [] for k in rules}
-    remaining = {k: len(v) for k, v in dependencies.items()}
-    ready = sorted(k for k in rules if not remaining[k])
-    for child, parents in dependencies.items():
-        for parent in parents:
-            children[parent].append(child)
-    joined = {}
-    for key in ready:
-        via = sorted(p for p in dependencies[key] if joined[p]["recheck"])
-        joined[key] = dict(id=key, owner=rules[key]["owner"], direct=direct[key],
-                           via=via, recheck=direct[key] or bool(via))
-        for child in sorted(children[key]):
-            remaining[child] -= 1
-            if not remaining[child]:
-                ready.append(child)
-    require(len(joined) == len(rules), "DEPENDENCY_CYCLE")
+    joined = downstream(rules, direct, dependencies)
     changed = [joined[k] for k in sorted(joined) if joined[k]["recheck"]]
     report = dict(schema="approval-impact/1", snapshot=packet["snapshot"], reference=ref,
                 before=effect["before"], after=effect["after"], event=receipt["event"],
