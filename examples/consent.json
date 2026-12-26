@@ -1,0 +1,56 @@
+{
+  "schema": "fictional-consent/1",
+  "request": {
+    "task_key": "r17-branch",
+    "owner": "renewal-desk",
+    "action": "correct",
+    "actor": "desk-runner",
+    "scope": "fictional-west",
+    "arguments": {
+      "deal": "R-17",
+      "before": "north",
+      "after": "west"
+    },
+    "evidence_revision": "map-7",
+    "policy_revision": "desk-1",
+    "cost": 3
+  },
+  "approval": {
+    "request": {
+      "task_key": "r17-branch",
+      "owner": "renewal-desk",
+      "action": "correct",
+      "actor": "desk-runner",
+      "scope": "fictional-west",
+      "arguments": {
+        "deal": "R-17",
+        "before": "north",
+        "after": "west"
+      },
+      "evidence_revision": "map-7",
+      "policy_revision": "desk-1",
+      "cost": 3
+    },
+    "reviewer": "branch-controller",
+    "issued": "2027-03-22T08:00:00Z",
+    "expiry": "2027-03-22T09:00:00Z",
+    "cost_limit": 3,
+    "approved": true
+  },
+  "current": {
+    "now": "2027-03-22T08:10:00Z",
+    "actor": "desk-runner",
+    "scope": "fictional-west",
+    "owner": "renewal-desk",
+    "required_reviewer": "branch-controller",
+    "policy_revision": "desk-1",
+    "cost_limit": 3,
+    "revoked": false,
+    "evidence": {
+      "scope": "fictional-west",
+      "deal": "R-17",
+      "revision": "map-7",
+      "branch": "north"
+    }
+  }
+}

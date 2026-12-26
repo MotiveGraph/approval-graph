@@ -171,6 +171,10 @@ Version 0.4.0. [MIT license](LICENSE) · [Scope and exclusions](NOTICE.md). Afte
 
 [Files also available in Revenue Skills](docs/shared-materials.md) · [Type and illustration notices](docs/design/README.md)
 
+## Does consent still cover a stopped correction?
+
+Check the [fictional branch change](docs/consent.md) against the current reviewer, evidence and cost limit before a simulated worker resumes. This source preview grants no live authority.
+
 ## Which approvals reopen?
 
 ```sh
