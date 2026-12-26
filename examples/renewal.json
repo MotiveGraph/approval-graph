@@ -1,0 +1,11 @@
+{
+  "schema": "renewal-transfer/1",
+  "scope": "fictional-west",
+  "case_id": "R-17",
+  "owner": "seller-a",
+  "latest_document": "revision-17",
+  "plan_sha256": "750af4ec8adc3aa3ec4a48e56ffaa9654540cf68bd9606b77f391e675c21caa7",
+  "from_reviewer": "desk-a",
+  "to_reviewer": "desk-b",
+  "transfer_on": "2027-02-23"
+}
