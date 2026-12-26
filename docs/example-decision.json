@@ -5,7 +5,7 @@
     "Declared register completeness and dependencies",
     "Review waves after the changed fact"
   ],
-  "edition": "0.3.0",
+  "edition": "0.4.0",
   "external_actions": 0,
   "facts": {
     "direct": 1,
@@ -17,7 +17,7 @@
     "recheck": 2,
     "unchanged": 1
   },
-  "input_sha256": "709c9033627681543197b1874a88ed82151e2177e14e7f62d7e3123411355605",
+  "input_sha256": "23dd9875418224928693ebe3f0d5a58e78aaa7e2e03deb40d3684f68bec71705",
   "mode": "example",
   "next": "Send the first wave to the register owners. Recheck dependencies before the next wave.",
   "owner": "Approval register owner",

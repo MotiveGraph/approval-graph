@@ -5,6 +5,12 @@
 
 **Trace a correction from one CRM field to every approval that relied on it.** A site change can reopen territory ownership and commission while the evidence for credit remains intact.
 
+```sh
+python -I -B -S handoff.py --example --brief
+```
+
+**HOLD (3).** An office correction reopens two decisions. One reviewer can start now. The other needs the first review to finish. Credit stays unchanged. Run locally with Python 3.12.
+
 [Agent starter](docs/starter.md) · [Run an agent review](docs/agent-run.md) · [Compare runs](docs/agent-run.md#compare-two-reviews)
 
 [**Use your data**](#use-your-own-data) &nbsp; · &nbsp; [Output JSON](docs/example-decision.json) &nbsp; · &nbsp; [Register format](examples/approvals/register.json) &nbsp; · &nbsp; [Dependency traversal](motivegraph/approval_impact.py)
@@ -161,7 +167,7 @@ If the write timed out, first verify the original event. [Delivery Recovery](htt
 
 ## Scope and feedback
 
-Version 0.3.0. See the [MIT license](LICENSE). See the [scope and exclusions](NOTICE.md). After extraction, open [Handbook.html](Handbook.html) to search the guides offline. On GitHub the HTML links display source code. [Safe use](SECURITY.md) · [Report a discrepancy](CONTRIBUTING.md)
+Version 0.4.0. [MIT license](LICENSE) · [Scope and exclusions](NOTICE.md). After extraction, open [Handbook.html](Handbook.html) to search the guides offline. On GitHub the HTML links display source code. [Safe use](SECURITY.md) · [Report a discrepancy](CONTRIBUTING.md)
 
 [Files also available in Revenue Skills](docs/shared-materials.md) · [Type and illustration notices](docs/design/README.md)
 

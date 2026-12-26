@@ -120,11 +120,16 @@ button{border:1px solid var(--rule);color:var(--link);background:var(--paper);bo
 <a href="#doc-docs--replay">Replay the decision</a>
 <a href="#doc-docs--shared-materials">Files also available in Revenue Skills</a>
 <a href="#doc-contributing">Report a discrepancy</a>
-<a href="#doc-security">Safe use</a></nav><p role="status" class="nothing" hidden>No matching guides. Try another term.</p></div></aside>
+<a href="#doc-security">Safe use</a>
+<a href="#doc-notice">License scope</a>
+<a href="#doc-docs--agent-run">Run approval-graph from an agent</a></nav><p role="status" class="nothing" hidden>No matching guides. Try another term.</p></div></aside>
 <main><label id="section-nav" class="jump" hidden><span>ON THIS PAGE</span><select aria-label="Jump to section"></select></label><article id="doc-readme" tabindex="-1" aria-label="Overview"><h1><picture>  <source media="(max-width: 600px)" srcset="docs/cover-small.svg">  <img src="docs/cover.svg" width="1200" alt="Approval Graph · Reopen the decisions that used a corrected CRM field."></picture></h1>
 <p><strong>Trace a correction from one CRM field to every approval that relied on it.</strong> A site change can reopen territory ownership and commission while the evidence for credit remains intact.</p>
+<pre><code>python -I -B -S handoff.py --example --brief</code></pre>
+<p><strong>HOLD (3).</strong> An office correction reopens two decisions. One reviewer can start now. The other needs the first review to finish. Credit stays unchanged. Run locally with Python 3.12.</p>
+<p><a href="docs/starter.md">Agent starter</a> · <a href="#doc-docs--agent-run">Run an agent review</a> · <a href="#doc-docs--agent-run___compare-two-reviews">Compare runs</a></p>
 <p><a href="#doc-readme___use-your-own-data"><strong>Use your data</strong></a>   ·   <a href="docs/example-decision.json">Output JSON</a>   ·   <a href="examples/approvals/register.json">Register format</a>   ·   <a href="motivegraph/approval_impact.py">Dependency traversal</a></p>
-<div class="table intro-table" tabindex="0"><table><thead><tr><th>Review order after a correction</th><th>What to expect</th></tr></thead><tbody><tr><td><strong>Bring</strong></td><td>A branch queue, a readback of the reviewed decision and a register of approval dependencies.</td></tr><tr><td><strong>Read</strong></td><td>The first reviews that can start, downstream approvals that must wait and decisions whose evidence is unchanged.</td></tr><tr><td><strong>Approval register owner</strong></td><td>Give each register owner the affected decisions in dependency order. Recheck the register before later reviews begin.</td></tr></tbody></table></div>
+<div class="table" tabindex="0"><table><thead><tr><th>Review order after a correction</th><th>What to expect</th></tr></thead><tbody><tr><td><strong>Bring</strong></td><td>A branch queue, a readback of the reviewed decision and a register of approval dependencies.</td></tr><tr><td><strong>Read</strong></td><td>The first reviews that can start, downstream approvals that must wait and decisions whose evidence is unchanged.</td></tr><tr><td><strong>Approval register owner</strong></td><td>Give each register owner the affected decisions in dependency order. Recheck the register before later reviews begin.</td></tr></tbody></table></div>
 <p>Run <code>python -I -B -S handoff.py --example --brief</code> for a short decision with the example files. Add <code>--brief</code> to your <code>--folder</code> command for the same view of a private export. The saved JSON keeps the exact values for reconciliation.</p>
 <h2 id="doc-readme___which-owners-need-to-revisit-their-decisions">Which owners need to revisit their decisions?</h2>
 <p>In this fictional register, territory used the old office. Commission depends on territory. Credit relies on independent evidence.</p>
@@ -136,6 +141,28 @@ button{border:1px solid var(--rule);color:var(--link);background:var(--paper);bo
 <p>After <a href="https://github.com/samuelgtm/lead-routing/tree/main/deal-triage">Deal Triage</a> verifies a reassignment, use the <strong>receiving reviewer’s queue from before the correction</strong>. Supply the actual decision readback and the register in force at that time.</p>
 <pre><code>python -I -B -S review.py PRIVATE/current.json PRIVATE/readback.json PRIVATE/register.json --assignment PRIVATE/transfer.json --memo</code></pre>
 <p>The transfer has to match the snapshot, deal, review slot, owner, view, grant revision and original deadline. The correction must come after scheduling. Review the directly affected territory first. Where commission depends on that territory, keep it waiting. Preserve an independent credit decision if its evidence still holds. The report grants no permission to change pay or update a CRM.</p>
+<h2 id="doc-readme___which-approvals-can-still-stand">Which approvals can still stand?</h2>
+<p>Fictional replay with one change to the input.</p>
+<div class="table" tabindex="0"><table><thead><tr><th>Approval register</th><th>Complete</th><th>Partial</th></tr></thead><tbody><tr><td>Reviews to reopen</td><td>2 decisions</td><td>Unknown</td></tr><tr><td>Unaffected decisions</td><td>1 decision</td><td>Unknown</td></tr><tr><td>Review</td><td><a href="docs/example-decision.json">HOLD</a></td><td><a href="docs/changed-decision.json">UNVERIFIED</a></td></tr></tbody></table></div>
+<p>The complete register puts territory review before commission review. With one part missing, the reviewer cannot clear the other decisions. Request the full register.</p>
+<p><a href="#doc-docs--bring-your-data">Reproduce the change</a> · <a href="docs/starter.md">Copy an agent prompt</a> · <a href="https://github.com/ai-gtm-co/revenue-skills/blob/main/docs/routes.md#correction">See the correction route</a></p>
+<h2 id="doc-readme___recheck-decisions-after-an-owner-change">Recheck decisions after an owner change</h2>
+<p><strong>Bring these records.</strong> A proposed work queue, the decision register and an independent readback with matching references. <a href="#doc-docs--bring-your-data___input-map">Field map</a> · <a href="https://github.com/samuelgtm/lead-routing">Next review</a></p>
+<p>From this checkout, use Python 3.12. Create <code>../packets</code> once in a private folder outside Git. The first command creates a fictional packet. <a href="#doc-docs--agent-run___check-the-packet-before-review">Preflight</a> checks the inputs. The last command checks that the same files reached the decision.</p>
+<pre><code>python -I -B -S agent.py init ../packets/approval-graph
+python -I -B -S agent.py preflight ../packets/approval-graph --save ../approval-graph-ready.json
+python -I -B -S agent.py run ../packets/approval-graph --expect ../approval-graph-ready.json --save ../approval-graph-decision.json</code></pre>
+<p><strong>Expected result · <code>HOLD</code>.</strong> One decision is directly affected, one must wait and two need another review. Trace the dependencies before releasing work. A business hold exits with code 3.</p>
+<p>For a real review, build a separate packet from one authorized export set. Replace every sample file together and use fresh output names. The required paths inside <code>approval-graph/</code> are <code>queue.json</code>, <code>readback.json</code>, <code>register.json</code>.</p>
+<details>
+<summary>Open this review in Revenue desk</summary>
+<p>Use the matching <a href="https://github.com/ai-gtm-co/revenue-skills/blob/main/docs/team.md">Revenue Skills installation</a> alongside this checkout. Start here, then switch into the sibling directory.</p>
+<pre><code>cd ../revenue-skills
+python -I -B -S gtm.py workspace ../packets --out ../approval-graph-cut
+python -I -B -S gtm.py run-all ../approval-graph-cut --exports ../packets --only approval-graph --out ../approval-graph-checks
+python -I -B -S gtm.py dashboard ../approval-graph-cut --run ../approval-graph-checks --out ../approval-graph-desk.html</code></pre>
+<p>Open the local HTML file and select <strong>Reviews</strong> for the finding, next step and reviewer. Keep <code>approval-graph-checks/run.json</code> with the source cut. The <a href="https://github.com/ai-gtm-co/revenue-skills/blob/main/docs/team.md#inbound">complete inbound review</a> requires the other packets too.</p>
+</details>
 <h2 id="doc-readme___use-your-own-data">Use your own data</h2>
 <p>Use Python 3.12 in the project root. Start in a private workspace with a new sibling folder. The first command creates sample files. The second reads that folder locally.</p>
 <pre><code>python -I -B -S handoff.py --init ../approval-impact-input
@@ -168,8 +195,14 @@ python -I -B -S try_case.py --json</code></pre>
 <p><a href="#doc-docs--decision-note">Compare both results and prepare the owner’s decision note</a></p>
 <p>If the write timed out, first verify the original event. <a href="https://github.com/MotiveGraph/delivery-recovery">Delivery Recovery</a> demonstrates a readback in a local simulator.</p>
 <h2 id="doc-readme___scope-and-feedback">Scope and feedback</h2>
-<p>Version 0.3.0. See the <a href="LICENSE">MIT license</a>. See the <a href="NOTICE.md">scope and exclusions</a>. After extraction, open <a href="Handbook.html">Handbook.html</a> to search the guides offline. On GitHub the HTML links display source code. <a href="#doc-security">Safe use</a> · <a href="#doc-contributing">Report a discrepancy</a></p>
-<p><a href="#doc-docs--shared-materials">Files also available in Revenue Skills</a> · <a href="#doc-docs--design--readme">Type and illustration notices</a></p><p class="raw"><a href="README.md">Markdown source</a> · <a href="#doc-readme">Back to overview</a></p></article>
+<p>Version 0.4.0. <a href="LICENSE">MIT license</a> · <a href="#doc-notice">Scope and exclusions</a>. After extraction, open <a href="Handbook.html">Handbook.html</a> to search the guides offline. On GitHub the HTML links display source code. <a href="#doc-security">Safe use</a> · <a href="#doc-contributing">Report a discrepancy</a></p>
+<p><a href="#doc-docs--shared-materials">Files also available in Revenue Skills</a> · <a href="#doc-docs--design--readme">Type and illustration notices</a></p>
+<h2 id="doc-readme___which-approvals-reopen">Which approvals reopen?</h2>
+<pre><code>python -I -B -S commercial.py examples/commercial/event.json examples/commercial/register.json --save ../impact.json --brief
+python -I -B -S commercial.py examples/commercial/event.json examples/commercial/register.json --prior ../impact.json --brief</code></pre>
+<p>The deal moved to a different seller. Coverage depends directly on that seller. Terms needs coverage and release needs terms. Credit used only the amount and currency. Its stated basis remains the same. Both runs exit 3. The second run keeps the holds visible and issues zero new task keys. A key is a deduplication input for a local queue. Nothing is written to the CRM.</p>
+<p>For your own <a href="https://github.com/samuelgtm/crm-diff#did-the-commercial-owner-change">CRM Diff event</a>, use an independently maintained <a href="examples/commercial/register.json">approval register</a> for that exact deal. Match scope, references, both cut timestamps, original file hashes, revisions, counts and the reviewed event. Verify the review digest against the steward&#x27;s separate record. Older approvals must state the facts they actually used. Bind money to currency. Declare missing dependencies before marking the register complete. Keep any input and output outside this repository.</p>
+<p><code>deal_owner</code> means the seller on the deal. Each rule&#x27;s <code>owner</code> is responsible for the approval. A reviewer transfer can change where a task goes without changing the underlying task key. New register content requires a fresh review. A stale snapshot, event mismatch, cycle or empty rule returns UNVERIFIED (4). A complete-looking register can still omit a real approval. Confirm its coverage independently.</p></article>
 <article id="doc-docs--bring-your-data" tabindex="-1" aria-label="Use your data"><h1 id="doc-docs--bring-your-data___bring-your-own-data">Bring your own data</h1>
 <p><a href="#doc-readme">Overview</a> · <a href="#doc-docs--operator-guide">Operator guide</a> · <a href="workflow.json">Workflow contract</a> · <a href="docs/decision.schema.json">Decision schema</a></p>
 <p><strong>Approval register owner</strong> · Order rechecks by dependency after the steward records a correction.</p>
@@ -261,26 +294,60 @@ python -I -B -S handoff.py --folder ../approval-impact-input</code></pre>
 <h3 id="doc-docs--replay___boundary">Boundary</h3>
 <p>The calculation can follow only declared relationships. Completeness is an assertion from the register owner. No result can certify the absence of undocumented policy, change pay or amend a CRM record.</p><p class="raw"><a href="docs/replay.md">Markdown source</a> · <a href="#doc-readme">Back to overview</a></p></article>
 <article id="doc-docs--shared-materials" tabindex="-1" aria-label="Files also available in Revenue Skills"><h1 id="doc-docs--shared-materials___files-also-available-in-revenue-skills">Files also available in Revenue Skills</h1>
-<p>These files in Approval Graph 0.3.0 match the corresponding files distributed in Revenue Skills 0.3.0 byte for byte. The paths start at the root of each repository.</p>
+<p>These files in Approval Graph 0.4.0 match the corresponding files distributed in Revenue Skills 0.4.0 byte for byte. The paths start at the root of each repository.</p>
 <div class="table" tabindex="0"><table><thead><tr><th>Approval Graph</th><th>Revenue Skills</th></tr></thead><tbody><tr><td><code>motivegraph/catalog.json</code></td><td><code>skills/gtm-motive-brief/scripts/motivegraph/catalog.json</code></td></tr><tr><td><code>motivegraph/contract.py</code></td><td><code>skills/gtm-motive-brief/scripts/motivegraph/contract.py</code></td></tr></tbody></table></div>
 <h2 id="doc-docs--shared-materials___which-copy-are-you-using">Which copy are you using?</h2>
-<p>For the copies in Revenue Skills, see its <a href="https://github.com/ai-gtm-co/revenue-skills/blob/v0.3.0/LICENSE">MIT license</a> and <a href="https://github.com/ai-gtm-co/revenue-skills/blob/v0.3.0/NOTICE.md">scope and exclusions</a>. Keep the applicable notices with any material you redistribute. Brand artwork and third-party assets have separate terms.</p>
+<p>For the copies in Revenue Skills, see its <a href="https://github.com/ai-gtm-co/revenue-skills/blob/v0.4.0/LICENSE">MIT license</a> and <a href="https://github.com/ai-gtm-co/revenue-skills/blob/v0.4.0/NOTICE.md">scope and exclusions</a>. Keep the applicable notices with any material you redistribute. Brand artwork and third-party assets have separate terms.</p>
 <p>The table identifies specific matches at this version. It does not extend the Revenue Skills license to the rest of this project or limit rights received with other copies. Check the <a href="LICENSE">project terms</a> and <a href="#doc-docs--design--readme">design notices</a> for this edition.</p>
-<p><a href="#doc-readme">Return to Approval Graph</a></p><p class="raw"><a href="docs/shared-materials.md">Markdown source</a> · <a href="#doc-readme">Back to overview</a></p></article>
+<p><a href="#doc-readme">Return to Approval Graph</a></p></article>
 <article id="doc-contributing" tabindex="-1" aria-label="Report a discrepancy"><h1 id="doc-contributing___reproduce-a-discrepancy">Reproduce a discrepancy</h1>
 <p>Start with a working example on an unmodified copy. Run <code>python -I -B -S try_case.py</code> and preserve its exit code. The <a href="#doc-docs--replay">replay notes</a> distinguish individual decisions from the complete rehearsal.</p>
 <h2 id="doc-contributing___try-one-change">Try one change</h2>
 <p>Replace the register with the incomplete version. Expect INVALID with reason REGISTER. Treat missing coverage as unknown. A missing dependency cannot justify keeping an approval.</p>
 <h2 id="doc-contributing___what-makes-a-useful-report">What makes a useful report</h2>
 <ul><li>Record the version and runtime, the command, and one fictional input that isolates the problem.</li><li>State the decision you expected and the governing rule. Describe the actual result, which field differs and who would act on it.</li><li>Include the smallest proposed correction and an example that should stay unchanged. Preserve the existing terms.</li></ul>
-<p><a href="#doc-security">Safe use</a> · <a href="#doc-readme">Overview</a></p><p class="raw"><a href="CONTRIBUTING.md">Markdown source</a> · <a href="#doc-readme">Back to overview</a></p></article>
+<p><a href="#doc-security">Safe use</a> · <a href="#doc-readme">Overview</a></p>
+<h2 id="doc-contributing___report-a-result-you-cannot-explain">Report a result you cannot explain</h2>
+<p>Include the release tag or source revision, runtime version, command with placeholder paths, expected state, actual exit code and a minimal fictional reproduction. Describe the decision that would change. Never attach customer exports, private identifiers, actual messages, access details or screenshots of live records. Follow <a href="#doc-security">the security guide</a> for sensitive reports.</p></article>
 <article id="doc-security" tabindex="-1" aria-label="Safe use"><h1 id="doc-security___safe-use-of-approval-graph">Safe use of Approval Graph</h1>
 <p>The calculation can follow only declared relationships. Completeness is an assertion from the register owner. No result can certify the absence of undocumented policy, change pay or amend a CRM record.</p>
 <p>Run only a trusted local copy. Use small, permitted records in a dedicated folder. Keep the original exports, review notes and any sensitive output outside version control. A random-looking reference can still identify a customer. Do not attach a live file, screenshot, receipt or log to a public report.</p>
 <p>For a sensitive finding, stop using the affected path. Contact the repository owner through an established private channel. Include the affected version, the command with invented filenames and a minimal fictional reproduction. Keep any original evidence under the data owner’s controls.</p>
 <p><a href="#doc-docs--operator-guide">Operating limits</a> · <a href="#doc-contributing">Report a discrepancy</a></p>
 <h2 id="doc-security___private-reporting-on-github">Private reporting on GitHub</h2>
-<p>If the Security tab offers <strong>Report a vulnerability</strong>, use the private form with fictional data. Otherwise use a verified private channel with <strong>samuelgtm</strong>. Keep the report local until a private channel is available. Never post sensitive details in an issue or a pull request.</p><p class="raw"><a href="SECURITY.md">Markdown source</a> · <a href="#doc-readme">Back to overview</a></p></article></main></div>
+<p>If the Security tab offers <strong>Report a vulnerability</strong>, use the private form with fictional data. Otherwise use a verified private channel with <strong>samuelgtm</strong>. Keep the report local until a private channel is available. Never post sensitive details in an issue or a pull request.</p><p class="raw"><a href="SECURITY.md">Markdown source</a> · <a href="#doc-readme">Back to overview</a></p></article>
+<article id="doc-notice" tabindex="-1" aria-label="License scope"><h1 id="doc-notice___license-scope">License scope</h1>
+<p>The <a href="LICENSE">MIT License</a> covers the original software, data contracts, instructions, documentation and fictional examples in this edition. Retain the copyright and permission notice with copies or substantial portions of that material. Existing permissions for earlier distributions remain in effect.</p>
+<h2 id="doc-notice___design-and-external-material">Design and external material</h2>
+<p>The MIT grant excludes brand names, marks, logos and original illustrations. Use your own identity and artwork when publishing an adaptation. The calculations, example numbers and underlying code are available under MIT.</p>
+<p>Third-party materials retain their own terms. The typefaces embedded in the design files and offline pages carry the following notices.</p>
+<ul><li><a href="docs/design/geist-OFL.txt">Geist</a></li><li><a href="docs/design/ibm-plex-mono-OFL.txt">IBM Plex Mono</a></li><li><a href="docs/design/newsreader-OFL.txt">Newsreader</a></li></ul>
+<p>External references identify their respective sources. The project does not grant access to a provider or rights in data supplied by an operator. Keep private exports and decisions outside the repository.</p></article>
+<article id="doc-docs--agent-run" tabindex="-1" aria-label="Run approval-graph from an agent"><h1 id="doc-docs--agent-run___run-approval-graph-from-an-agent">Run approval-graph from an agent</h1>
+<p>Keep the queue, readback and approval register from one snapshot. Review dependent decisions in order.</p>
+<p>Use Python 3.12 for the wrapper. The review itself requires Python 3.12. Run inside a trusted checkout. Choose a private working directory outside version control for all packets, receipts and reports.</p>
+<pre><code>python -I -B -S agent.py describe
+python -I -B -S agent.py example
+python -I -B -S agent.py init ../packet
+python -I -B -S agent.py preflight ../packet --save ../ready.json --actions ../gaps.csv
+python -I -B -S agent.py run ../packet --expect ../ready.json --save ../first.json --actions ../review.csv</code></pre>
+<p>The first run uses fictional records. Replace the entire packet with a consistent export and set the controls in <a href="#doc-docs--bring-your-data">the input guide</a> before making a real comparison. <code>init</code> creates a new folder. It never updates one in place.</p>
+<h2 id="doc-docs--agent-run___check-the-packet-before-review">Check the packet before review</h2>
+<p><code>preflight</code> checks the 3 required files and lists structural problems by expected path. A <code>READY</code> result exits 0. <code>UNVERIFIED</code> exits 4. Correct the issues in <code>gaps.csv</code> and repeat with new output names.</p>
+<p><code>--expect</code> binds the review to those exact files, the tool edition and any mapping. A change requires a new preflight. The fingerprint detects changed bytes. It cannot verify who supplied them, establish consent or grant approval. Use the queue, register and independent readback from the same correction. Confirm their event references before releasing work.</p>
+<p>Keep the packet and reports in private folders outside version control. Each output must have a new path. The review checks output paths before writing. Keep <code>ready.json</code> with the resulting decision.</p>
+<h2 id="doc-docs--agent-run___read-the-result">Read the result</h2>
+<p>Read stdout as one JSON object, including on a nonzero exit. <code>describe</code> lists the required files, reviewer and parameters. A completed run puts the original <a href="docs/decision.schema.json">decision</a> under <code>decision</code>. Use <code>decision.facts</code> for calculations, <code>owner</code> and <code>next</code> for the review queue. A setup failure can return a <code>reason</code> without a decision.</p>
+<div class="table" tabindex="0"><table><thead><tr><th>Exit</th><th>State for a review</th><th>Operator action</th></tr></thead><tbody><tr><td>0</td><td><code>REVIEW</code></td><td>Inspect the evidence with the owner.</td></tr><tr><td>2</td><td><code>INVALID</code></td><td>Repair the input or command.</td></tr><tr><td>3</td><td><code>HOLD</code></td><td>Preserve the hold and assign the next step.</td></tr><tr><td>4</td><td><code>UNVERIFIED</code></td><td>Obtain missing or current evidence.</td></tr></tbody></table></div>
+<p><code>--actions</code> writes a private CSV with the reviewer, reason, next step and <code>must_wait</code> when available. It is a work list. It contains no instructions to write back to a CRM. Use new output names each time.</p>
+<h2 id="doc-docs--agent-run___compare-two-reviews">Compare two reviews</h2>
+<p>After a correction, run the same command with a new receipt name and the same scope.</p>
+<pre><code>python -I -B -S agent.py run ../packet --save ../second.json
+python -I -B -S agent.py compare ../first.json ../second.json</code></pre>
+<p>Repeat any mapping option on both runs. Compare checks tool, edition, input mode and declared currency. It lists changed facts by field path and gives integer deltas in the original units. Review the period and population yourself. A difference alone cannot establish what caused it.</p>
+<p><a href="https://github.com/ai-gtm-co/revenue-skills/blob/main/docs/routes.md">Run connected reviews</a> with the <code>correction</code> route in Revenue Skills. All steps are local and require human review.</p>
+<h2 id="doc-docs--agent-run___what-the-input-check-proves">What the input check proves</h2>
+<p>READY covers the listed paths, file structure and reviewed header map. The receipt identifies the bytes checked. It cannot tell whether a report filter omitted a page, an ID list came from the same export or the right person approved a change. Compare scope, cutoff, currencies and membership against a separate source. Keep the operator decision and any write approval separate.</p></article></main></div>
 <script>
 const pages=[...document.querySelectorAll('article')], items=[...document.querySelectorAll('nav a')]
 const aside=document.querySelector('aside'), menu=aside.querySelector('button'), search=document.querySelector('#find')
