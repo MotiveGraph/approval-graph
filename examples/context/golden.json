@@ -1,0 +1,96 @@
+{
+  "valid_at": "2027-01-05T00:00:00Z",
+  "paths": {
+    "forecast": [
+      "price_minor",
+      "seats",
+      "unit"
+    ],
+    "outreach": [
+      "marketing"
+    ],
+    "ownership": [
+      "owner"
+    ],
+    "pricing": [
+      "options",
+      "policy",
+      "price_minor",
+      "quote",
+      "seats",
+      "unit"
+    ],
+    "security": [
+      "sso"
+    ],
+    "staffing": [
+      "schedule"
+    ],
+    "terms": [
+      "expiry",
+      "owner/ownership",
+      "options/pricing",
+      "policy/pricing",
+      "price_minor/pricing",
+      "quote/pricing",
+      "seats/pricing",
+      "unit/pricing",
+      "schedule/staffing"
+    ]
+  },
+  "cuts": [
+    [
+      5,
+      [],
+      []
+    ],
+    [
+      6,
+      [],
+      []
+    ],
+    [
+      7,
+      [
+        "owner"
+      ],
+      [
+        "ownership",
+        "terms"
+      ]
+    ],
+    [
+      9,
+      [
+        "marketing",
+        "owner",
+        "price_minor",
+        "seats"
+      ],
+      [
+        "forecast",
+        "outreach",
+        "ownership",
+        "pricing",
+        "terms"
+      ]
+    ],
+    [
+      12,
+      [
+        "expiry",
+        "marketing",
+        "owner",
+        "price_minor",
+        "seats"
+      ],
+      [
+        "forecast",
+        "outreach",
+        "ownership",
+        "pricing",
+        "terms"
+      ]
+    ]
+  ]
+}

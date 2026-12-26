@@ -1,0 +1,312 @@
+{
+  "authority": "none",
+  "entity": "deal-e2841bbeb3d7d325c8097136",
+  "external_actions": 0,
+  "quarantine": [],
+  "revisions": [
+    {
+      "entity": "deal-e2841bbeb3d7d325c8097136",
+      "evidence_ref": {
+        "cut_id": "edition-2",
+        "record": 1,
+        "sha256": "0d9e4ee577dff0b48bbfc8fe908ed3877fad73e59180d131b5f357a183cd12f1"
+      },
+      "id": "owner-1",
+      "observed_at": "2027-01-02T00:00:00Z",
+      "predicate": "owner",
+      "scope": "4c3684c6cccb98750122c3778cc8673d79d239e531841ce7b2b9003c897d81fd",
+      "supersedes": null,
+      "type": "seller",
+      "valid_from": "2027-01-01T00:00:00Z",
+      "valid_to": null,
+      "value": "seller-b3e3b2c6f057afdd4c022101"
+    },
+    {
+      "entity": "deal-e2841bbeb3d7d325c8097136",
+      "evidence_ref": {
+        "cut_id": "edition-2",
+        "record": 2,
+        "sha256": "89ca00b027e0302a4987a1caf3a1b9ffbdf631d57730f1e4ed7dbd81f682da21"
+      },
+      "id": "reviewer-1",
+      "observed_at": "2027-01-02T00:00:00Z",
+      "predicate": "reviewer",
+      "scope": "4c3684c6cccb98750122c3778cc8673d79d239e531841ce7b2b9003c897d81fd",
+      "supersedes": null,
+      "type": "role",
+      "valid_from": "2027-01-01T00:00:00Z",
+      "valid_to": null,
+      "value": "desk-a"
+    },
+    {
+      "entity": "deal-e2841bbeb3d7d325c8097136",
+      "evidence_ref": {
+        "cut_id": "edition-2",
+        "record": 3,
+        "sha256": "718d5fab0fe6296ae7f1fc9d9acb68a0cb26aab70ed30ae42998ed13f6210709"
+      },
+      "id": "price_minor-1",
+      "observed_at": "2027-01-02T00:00:00Z",
+      "predicate": "price_minor",
+      "scope": "4c3684c6cccb98750122c3778cc8673d79d239e531841ce7b2b9003c897d81fd",
+      "supersedes": null,
+      "type": "minor",
+      "valid_from": "2027-01-01T00:00:00Z",
+      "valid_to": null,
+      "value": 12500
+    },
+    {
+      "entity": "deal-e2841bbeb3d7d325c8097136",
+      "evidence_ref": {
+        "cut_id": "edition-2",
+        "record": 4,
+        "sha256": "dbab3aa67ccfd8043d0e67a098b743c7d3306f93613666408b15ee09045f1744"
+      },
+      "id": "seats-1",
+      "observed_at": "2027-01-02T00:00:00Z",
+      "predicate": "seats",
+      "scope": "4c3684c6cccb98750122c3778cc8673d79d239e531841ce7b2b9003c897d81fd",
+      "supersedes": null,
+      "type": "quantity",
+      "valid_from": "2027-01-01T00:00:00Z",
+      "valid_to": null,
+      "value": 12
+    },
+    {
+      "entity": "deal-e2841bbeb3d7d325c8097136",
+      "evidence_ref": {
+        "cut_id": "edition-2",
+        "record": 5,
+        "sha256": "a71d9f337ef9fcc07882e6a09e5b6465cb79d3368979cf4854f86c7573d0e2e9"
+      },
+      "id": "quote-1",
+      "observed_at": "2027-01-02T00:00:00Z",
+      "predicate": "quote",
+      "scope": "4c3684c6cccb98750122c3778cc8673d79d239e531841ce7b2b9003c897d81fd",
+      "supersedes": null,
+      "type": "revision",
+      "valid_from": "2027-01-01T00:00:00Z",
+      "valid_to": null,
+      "value": "q17-v1"
+    },
+    {
+      "entity": "deal-e2841bbeb3d7d325c8097136",
+      "evidence_ref": {
+        "cut_id": "edition-2",
+        "record": 6,
+        "sha256": "ba827e21c543169c649bd5259490438e5369395803fcd6b0aa47a39859393383"
+      },
+      "id": "policy-1",
+      "observed_at": "2027-01-02T00:00:00Z",
+      "predicate": "policy",
+      "scope": "4c3684c6cccb98750122c3778cc8673d79d239e531841ce7b2b9003c897d81fd",
+      "supersedes": null,
+      "type": "revision",
+      "valid_from": "2027-01-01T00:00:00Z",
+      "valid_to": null,
+      "value": "standard-v3"
+    },
+    {
+      "entity": "deal-e2841bbeb3d7d325c8097136",
+      "evidence_ref": {
+        "cut_id": "edition-2",
+        "record": 7,
+        "sha256": "7b4d53cdc966d1f351da73de0c754b7ed96c8ddb6d79fa2fb18b0feb249dc18c"
+      },
+      "id": "unit-1",
+      "observed_at": "2027-01-02T00:00:00Z",
+      "predicate": "unit",
+      "scope": "4c3684c6cccb98750122c3778cc8673d79d239e531841ce7b2b9003c897d81fd",
+      "supersedes": null,
+      "type": "unit",
+      "valid_from": "2027-01-01T00:00:00Z",
+      "valid_to": null,
+      "value": "USD-cent"
+    },
+    {
+      "entity": "deal-e2841bbeb3d7d325c8097136",
+      "evidence_ref": {
+        "cut_id": "edition-2",
+        "record": 8,
+        "sha256": "2f6e2b81d9858097f11c55595a990526425752a2a79da22750860b4e29fa57fb"
+      },
+      "id": "options-1",
+      "observed_at": "2027-01-02T00:00:00Z",
+      "predicate": "options",
+      "scope": "4c3684c6cccb98750122c3778cc8673d79d239e531841ce7b2b9003c897d81fd",
+      "supersedes": null,
+      "type": "options",
+      "valid_from": "2027-01-01T00:00:00Z",
+      "valid_to": null,
+      "value": {
+        "base": {
+          "price_minor": 12500,
+          "revision": "v1",
+          "rival": false
+        }
+      }
+    },
+    {
+      "entity": "deal-e2841bbeb3d7d325c8097136",
+      "evidence_ref": {
+        "cut_id": "edition-2",
+        "record": 9,
+        "sha256": "13e21b7d303d13f0ebf60f4e402e3bc5cf99abc7747084b7acb95aaab3a83603"
+      },
+      "id": "schedule-1",
+      "observed_at": "2027-01-02T00:00:00Z",
+      "predicate": "schedule",
+      "scope": "4c3684c6cccb98750122c3778cc8673d79d239e531841ce7b2b9003c897d81fd",
+      "supersedes": null,
+      "type": "schedule",
+      "valid_from": "2027-01-01T00:00:00Z",
+      "valid_to": null,
+      "value": {
+        "onboarding": {
+          "end": "2027-01-14T00:00:00Z",
+          "start": "2027-01-13T00:00:00Z"
+        }
+      }
+    },
+    {
+      "entity": "deal-e2841bbeb3d7d325c8097136",
+      "evidence_ref": {
+        "cut_id": "edition-2",
+        "record": 10,
+        "sha256": "f6403d66648f4ca309f4dc9a8e57e7cfd367b7937692fdb3e4410a260f4c1055"
+      },
+      "id": "expiry-1",
+      "observed_at": "2027-01-02T00:00:00Z",
+      "predicate": "expiry",
+      "scope": "4c3684c6cccb98750122c3778cc8673d79d239e531841ce7b2b9003c897d81fd",
+      "supersedes": null,
+      "type": "instant",
+      "valid_from": "2027-01-01T00:00:00Z",
+      "valid_to": null,
+      "value": "2027-01-12T00:00:00Z"
+    },
+    {
+      "entity": "deal-e2841bbeb3d7d325c8097136",
+      "evidence_ref": {
+        "cut_id": "edition-2",
+        "record": 11,
+        "sha256": "f734062b3b27c43fde8047c5a893f45525dbc27a5a0f09f38fba57ad3ad4c092"
+      },
+      "id": "sso-1",
+      "observed_at": "2027-01-02T00:00:00Z",
+      "predicate": "sso",
+      "scope": "4c3684c6cccb98750122c3778cc8673d79d239e531841ce7b2b9003c897d81fd",
+      "supersedes": null,
+      "type": "boolean",
+      "valid_from": "2027-01-01T00:00:00Z",
+      "valid_to": null,
+      "value": true
+    },
+    {
+      "entity": "deal-e2841bbeb3d7d325c8097136",
+      "evidence_ref": {
+        "cut_id": "edition-2",
+        "record": 12,
+        "sha256": "7eba92b34cb87564c7f2177c6df142a3d0ebbb38a4d95f8405ffce37fa54b0c4"
+      },
+      "id": "marketing-1",
+      "observed_at": "2027-01-02T00:00:00Z",
+      "predicate": "marketing",
+      "scope": "4c3684c6cccb98750122c3778cc8673d79d239e531841ce7b2b9003c897d81fd",
+      "supersedes": null,
+      "type": "boolean",
+      "valid_from": "2027-01-01T00:00:00Z",
+      "valid_to": null,
+      "value": true
+    },
+    {
+      "entity": "deal-e2841bbeb3d7d325c8097136",
+      "evidence_ref": {
+        "cut_id": "edition-6",
+        "record": 13,
+        "sha256": "ede14ef89e9963725a32e8bb4683af4b6f5b97c5176000f4d8a81226b26714a5"
+      },
+      "id": "reviewer-2",
+      "observed_at": "2027-01-06T00:00:00Z",
+      "predicate": "reviewer",
+      "scope": "4c3684c6cccb98750122c3778cc8673d79d239e531841ce7b2b9003c897d81fd",
+      "supersedes": "reviewer-1",
+      "type": "role",
+      "valid_from": "2027-01-05T00:00:00Z",
+      "valid_to": null,
+      "value": "desk-b"
+    },
+    {
+      "entity": "deal-e2841bbeb3d7d325c8097136",
+      "evidence_ref": {
+        "cut_id": "edition-7",
+        "record": 14,
+        "sha256": "0208351c5d5d127585e493e5fe051d271fe66a1aa03b10406b32c82dead46248"
+      },
+      "id": "owner-2",
+      "observed_at": "2027-01-07T00:00:00Z",
+      "predicate": "owner",
+      "scope": "4c3684c6cccb98750122c3778cc8673d79d239e531841ce7b2b9003c897d81fd",
+      "supersedes": "owner-1",
+      "type": "seller",
+      "valid_from": "2027-01-04T00:00:00Z",
+      "valid_to": null,
+      "value": "seller-c8d638c3c9e6c36592653e6a"
+    },
+    {
+      "entity": "deal-e2841bbeb3d7d325c8097136",
+      "evidence_ref": {
+        "cut_id": "edition-8",
+        "record": 15,
+        "sha256": "5225f862c8be0ea1ef149c7272c36bba46d25db0c60fa1352a646dc4e58658ce"
+      },
+      "id": "seats-2",
+      "observed_at": "2027-01-08T00:00:00Z",
+      "predicate": "seats",
+      "scope": "4c3684c6cccb98750122c3778cc8673d79d239e531841ce7b2b9003c897d81fd",
+      "supersedes": "seats-1",
+      "type": "quantity",
+      "valid_from": "2027-01-03T00:00:00Z",
+      "valid_to": null,
+      "value": 9
+    },
+    {
+      "entity": "deal-e2841bbeb3d7d325c8097136",
+      "evidence_ref": {
+        "cut_id": "edition-8",
+        "record": 16,
+        "sha256": "055c44ed84f01d059e5f5eccc69bfcbe6663773e8f6799f56968c3183351c733"
+      },
+      "id": "price_minor-2",
+      "observed_at": "2027-01-08T00:00:00Z",
+      "predicate": "price_minor",
+      "scope": "4c3684c6cccb98750122c3778cc8673d79d239e531841ce7b2b9003c897d81fd",
+      "supersedes": "price_minor-1",
+      "type": "minor",
+      "valid_from": "2027-01-03T00:00:00Z",
+      "valid_to": null,
+      "value": 11900
+    },
+    {
+      "entity": "deal-e2841bbeb3d7d325c8097136",
+      "evidence_ref": {
+        "cut_id": "edition-8",
+        "record": 17,
+        "sha256": "dde3bd796cb5e6d5ebc4a29f9fcce4a66c7d190a61243467344e47d804a22f3b"
+      },
+      "id": "marketing-2",
+      "observed_at": "2027-01-08T00:00:00Z",
+      "predicate": "marketing",
+      "scope": "4c3684c6cccb98750122c3778cc8673d79d239e531841ce7b2b9003c897d81fd",
+      "supersedes": "marketing-1",
+      "type": "boolean",
+      "valid_from": "2027-01-03T00:00:00Z",
+      "valid_to": null,
+      "value": false
+    }
+  ],
+  "schema": "fact-revisions/1",
+  "scope": "4c3684c6cccb98750122c3778cc8673d79d239e531841ce7b2b9003c897d81fd",
+  "sha256": "e260ef436d8942982959167d1c1c7d349b842e9645ea2044e1102ee27f2668b8",
+  "state": "REVIEW"
+}

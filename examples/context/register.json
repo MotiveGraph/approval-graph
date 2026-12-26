@@ -1,0 +1,133 @@
+{
+  "schema": "context-register/1",
+  "scope": "4c3684c6cccb98750122c3778cc8673d79d239e531841ce7b2b9003c897d81fd",
+  "entity": "deal-e2841bbeb3d7d325c8097136",
+  "complete": true,
+  "baseline": {
+    "valid_at": "2027-01-05T00:00:00Z",
+    "known_at": "2027-01-05T00:00:00Z",
+    "facts_sha256": "f2e46afe41cd82e3a2622aaba939298e813c6565cd31f9130e1d24d5f7f2e8db"
+  },
+  "approvals": [
+    {
+      "id": "pricing",
+      "edges": [
+        {
+          "from": "price_minor",
+          "relation": "supports",
+          "status": "confirmed"
+        },
+        {
+          "from": "unit",
+          "relation": "supports",
+          "status": "confirmed"
+        },
+        {
+          "from": "quote",
+          "relation": "supports",
+          "status": "confirmed"
+        },
+        {
+          "from": "seats",
+          "relation": "supports",
+          "status": "confirmed"
+        },
+        {
+          "from": "policy",
+          "relation": "restricts",
+          "status": "confirmed"
+        },
+        {
+          "from": "options",
+          "relation": "supports",
+          "status": "confirmed"
+        }
+      ]
+    },
+    {
+      "id": "ownership",
+      "edges": [
+        {
+          "from": "owner",
+          "relation": "owns",
+          "status": "confirmed"
+        }
+      ]
+    },
+    {
+      "id": "staffing",
+      "edges": [
+        {
+          "from": "schedule",
+          "relation": "restricts",
+          "status": "confirmed"
+        }
+      ]
+    },
+    {
+      "id": "terms",
+      "edges": [
+        {
+          "from": "expiry",
+          "relation": "restricts",
+          "status": "confirmed"
+        },
+        {
+          "from": "ownership",
+          "relation": "depends_on",
+          "status": "confirmed"
+        },
+        {
+          "from": "pricing",
+          "relation": "depends_on",
+          "status": "confirmed"
+        },
+        {
+          "from": "staffing",
+          "relation": "depends_on",
+          "status": "confirmed"
+        }
+      ]
+    },
+    {
+      "id": "security",
+      "edges": [
+        {
+          "from": "sso",
+          "relation": "supports",
+          "status": "asserted"
+        }
+      ]
+    },
+    {
+      "id": "outreach",
+      "edges": [
+        {
+          "from": "marketing",
+          "relation": "restricts",
+          "status": "asserted"
+        }
+      ]
+    },
+    {
+      "id": "forecast",
+      "edges": [
+        {
+          "from": "seats",
+          "relation": "supports",
+          "status": "inferred"
+        },
+        {
+          "from": "price_minor",
+          "relation": "supports",
+          "status": "inferred"
+        },
+        {
+          "from": "unit",
+          "relation": "supports",
+          "status": "inferred"
+        }
+      ]
+    }
+  ]
+}

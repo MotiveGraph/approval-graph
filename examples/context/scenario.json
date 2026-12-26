@@ -1,0 +1,19 @@
+{
+  "schema": "context-scenario/1",
+  "scope": "4c3684c6cccb98750122c3778cc8673d79d239e531841ce7b2b9003c897d81fd",
+  "entity": "deal-e2841bbeb3d7d325c8097136",
+  "changes": {
+    "options": {
+      "base": {
+        "revision": "v1",
+        "price_minor": 12500,
+        "rival": false
+      },
+      "alternative": {
+        "revision": "v2",
+        "price_minor": 12400,
+        "rival": true
+      }
+    }
+  }
+}

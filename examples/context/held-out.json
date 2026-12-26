@@ -1,0 +1,88 @@
+[
+  [
+    {
+      "unit": "EUR-cent"
+    },
+    [
+      "forecast",
+      "pricing",
+      "terms"
+    ]
+  ],
+  [
+    {
+      "policy": "standard-v4",
+      "marketing": false
+    },
+    [
+      "outreach",
+      "pricing",
+      "terms"
+    ]
+  ],
+  [
+    {
+      "schedule": {
+        "onboarding": {
+          "start": "2027-01-14T00:00:00Z",
+          "end": "2027-01-15T00:00:00Z"
+        }
+      },
+      "sso": false
+    },
+    [
+      "security",
+      "staffing",
+      "terms"
+    ]
+  ],
+  [
+    {
+      "reviewer": "alternate"
+    },
+    []
+  ],
+  [
+    {
+      "options": {
+        "base": {
+          "revision": "v1",
+          "price_minor": 12500,
+          "rival": false
+        },
+        "rival": {
+          "revision": "alternate",
+          "price_minor": 12700,
+          "rival": true
+        }
+      },
+      "owner": "seller-cccccccccccccccccccccccc"
+    },
+    [
+      "ownership",
+      "pricing",
+      "terms"
+    ]
+  ],
+  [
+    {
+      "seats": 8,
+      "price_minor": 10500,
+      "expiry": "2027-01-05T00:00:00Z"
+    },
+    [
+      "forecast",
+      "pricing",
+      "terms"
+    ]
+  ],
+  [
+    {
+      "quote": "q17-v2"
+    },
+    [
+      "pricing",
+      "terms"
+    ]
+  ]
+]
