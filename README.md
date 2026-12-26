@@ -23,6 +23,8 @@ python -I -B -S handoff.py --example --brief
 
 Run `python -I -B -S handoff.py --example --brief` for a short decision with the example files. Add `--brief` to your `--folder` command for the same view of a private export. The saved JSON keeps the exact values for reconciliation.
 
+[Compare full, incremental and checkpoint replay](docs/scale.md)
+
 ## Which owners need to revisit their decisions?
 
 In this fictional register, territory used the old office. Commission depends on territory. Credit relies on independent evidence.
