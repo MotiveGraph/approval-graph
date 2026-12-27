@@ -11,6 +11,10 @@ python -I -B -S handoff.py --example --brief
 
 **HOLD (3).** An office correction reopens two decisions. One reviewer can start now. The other needs the first review to finish. Credit stays unchanged. Run locally with Python 3.12.
 
+**Try with a coding agent**
+
+> Trace the corrected office through the example. Which approval can stand, which owner needs to review first and which decision has to wait? Show the dependency that justifies each answer.
+
 [Agent starter](docs/starter.md) · [Run an agent review](docs/agent-run.md) · [Compare runs](docs/agent-run.md#compare-two-reviews)
 
 [**Use your data**](#use-your-own-data) &nbsp; · &nbsp; [Output JSON](docs/example-decision.json) &nbsp; · &nbsp; [Register format](examples/approvals/register.json) &nbsp; · &nbsp; [Dependency traversal](motivegraph/approval_impact.py)
