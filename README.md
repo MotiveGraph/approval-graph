@@ -29,6 +29,8 @@ Run `python -I -B -S handoff.py --example --brief` for a short decision with the
 
 [Compare full, incremental and checkpoint replay](docs/scale.md)
 
+[Replay 40 fictional deal histories and 120 corrections](docs/deal-impact.md) with a pinned CRM Diff export. See why an East order changing from 12 seats to 9 reopens pricing while East SSO, the contact hold and Harbor pricing stand.
+
 ## Which owners need to revisit their decisions?
 
 In this fictional register, territory used the old office. Commission depends on territory. Credit relies on independent evidence.
